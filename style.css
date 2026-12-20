@@ -328,8 +328,8 @@ section:last-of-type { padding-bottom: 72px; }
    ========================================================================== */
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
 }
 
 .card {
@@ -343,7 +343,11 @@ section:last-of-type { padding-bottom: 72px; }
   text-decoration: none;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
-.card-wide { grid-column: 1 / -1; }
+/* Each project's animated figure sits flush at the top of its card; script.js loads it when it
+   scrolls into view, so it plays then. Without JavaScript the cards show text only. */
+.card-figure { display: none; margin: -22px -24px 12px; }
+.js .card-figure { display: block; }
+.card-figure img { display: block; width: 100%; height: auto; }
 a.card:hover { border-color: var(--border-hover); transform: translateY(-1px); }
 
 .card-head {
@@ -364,7 +368,7 @@ a.card:hover { border-color: var(--border-hover); transform: translateY(-1px); }
 a.card:hover .card-corner { color: var(--ink); }
 .card-private { font-style: italic; font-size: 0.9rem; }
 
-.card p { font-size: 0.95rem; line-height: 1.6; }
+.card p { font-size: 0.95rem; line-height: 1.6; max-width: 72ch; }
 
 .card .card-stack {
   margin-top: auto;
@@ -466,8 +470,6 @@ a.card:hover .card-corner { color: var(--ink); }
   .entry-line { flex-direction: column; gap: 0; }
   .entry-line + .entry-line { margin-top: 4px; }
   .entry-meta { white-space: normal; }
-
-  .cards { grid-template-columns: 1fr; }
 
   .skill-row, .contact > div { grid-template-columns: 1fr; gap: 6px; }
 }

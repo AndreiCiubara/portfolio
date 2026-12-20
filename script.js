@@ -27,3 +27,26 @@ const observer = new IntersectionObserver(entries => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 
 document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
+
+// Project figures: load each animated figure when its card scrolls into view, so it plays then
+document.documentElement.classList.add('js');
+
+function loadFigure(figure) {
+  figure.querySelectorAll('source[data-srcset]').forEach(source => { source.srcset = source.dataset.srcset; });
+  const img = figure.querySelector('img[data-src]');
+  if (img) img.src = img.dataset.src;
+}
+
+const figures = document.querySelectorAll('.card-figure');
+if ('IntersectionObserver' in window) {
+  const figureObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      loadFigure(entry.target);
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.25 });
+  figures.forEach(figure => figureObserver.observe(figure));
+} else {
+  figures.forEach(loadFigure);
+}
