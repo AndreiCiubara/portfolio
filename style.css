@@ -51,6 +51,12 @@
   --nav-h: 56px;
 }
 
+/* On large screens the column widens so the page uses a PC screen and the project figures
+   show at full size. */
+@media (min-width: 1200px) {
+  :root { --width: 1100px; }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121212;
@@ -439,12 +445,37 @@ a.card:hover .card-corner { color: var(--ink); }
   color: var(--ink-3);
   text-align: center;
 }
+.site-footer p + p { margin-top: 6px; }
+.site-footer a { color: var(--ink-3); }
+.site-footer a:hover { color: var(--ink); }
+
+/* Privacy and cookies page */
+.nav-back {
+  font-size: 0.875rem;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.nav-back:hover { color: var(--ink); }
+.legal { padding: 64px 0 72px; }
+.legal h1 { font-size: 2.2rem; margin-bottom: 6px; }
+.legal .updated { color: var(--ink-3); font-size: 0.9rem; margin-bottom: 36px; }
+.legal section { padding: 0; }
+.legal h2 { font-size: 1.3rem; margin: 36px 0 10px; }
+.legal p, .legal li { max-width: 68ch; }
+.legal p + p { margin-top: 12px; }
+.legal ul { list-style: disc; padding-left: 20px; }
+.legal li + li { margin-top: 6px; }
 
 /* ==========================================================================
-   Small screens
+   Medium and small screens
    ========================================================================== */
-@media (max-width: 820px) {
-  .menu-btn { display: block; }
+@media (max-width: 900px) {
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 0.84rem; }
+}
+
+@media (max-width: 700px) {
+  .menu-btn { display: block; margin-left: auto; }
 
   .nav-links {
     display: none;
