@@ -188,11 +188,12 @@ ul { list-style: none; }
 
 .portrait {
   display: block;
-  width: 152px;
-  height: 152px;
+  width: 128px;
+  height: 128px;
   margin: 0 auto 28px;
   border-radius: 50%;
   object-fit: cover;
+  filter: grayscale(1) contrast(1.04);
   border: 1px solid var(--border);
 }
 
