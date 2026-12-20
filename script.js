@@ -1,74 +1,29 @@
-// ==========================================================================
-// 1. MOBILE MENU TOGGLE
-// ==========================================================================
-const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+// Mobile menu
+const menuBtn = document.querySelector('.menu-btn');
 const navLinks = document.querySelector('.nav-links');
 
-if (mobileMenuBtn) {
-  mobileMenuBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    mobileMenuBtn.classList.toggle('active');
-  });
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 }
 
-// Close mobile menu when a link is clicked
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-    if (mobileMenuBtn) mobileMenuBtn.classList.remove('active');
-  });
-});
+menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-// ==========================================================================
-// 2. SCROLL REVEAL ANIMATIONS
-// ==========================================================================
-// Select all sections and project cards to animate
-const revealElements = document.querySelectorAll('section, .project-card, .job-card');
+// Underline the section currently in view
+const links = new Map(
+  [...navLinks.querySelectorAll('a')].map(a => [a.getAttribute('href').slice(1), a])
+);
 
-const revealOptions = {
-  threshold: 0.15, // Trigger when 15% of the element is visible
-  rootMargin: "0px 0px -50px 0px"
-};
-
-const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
-    
-    entry.target.classList.add('revealed');
-    observer.unobserve(entry.target); // Stop observing once revealed
+    links.forEach(a => a.classList.remove('current'));
+    const link = links.get(entry.target.id);
+    if (link) link.classList.add('current');
   });
-}, revealOptions);
+}, { rootMargin: '-45% 0px -50% 0px' });
 
-revealElements.forEach(el => {
-  el.classList.add('hidden-reveal'); // Add base hidden class via JS
-  revealOnScroll.observe(el);
-});
-
-// ==========================================================================
-// 3. ACTIVE NAVIGATION HIGHLIGHTING
-// ==========================================================================
-const sections = document.querySelectorAll('section');
-const navItems = document.querySelectorAll('.nav-links a');
-
-const highlightOptions = {
-  threshold: 0.5 // Trigger when section is 50% visible
-};
-
-const highlightOnScroll = new IntersectionObserver(function(entries) {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      let currentId = entry.target.getAttribute('id');
-      
-      navItems.forEach(link => {
-        link.classList.remove('current-section');
-        if (link.getAttribute('href').includes(currentId)) {
-          link.classList.add('current-section');
-        }
-      });
-    }
-  });
-}, highlightOptions);
-
-sections.forEach(section => {
-  highlightOnScroll.observe(section);
-});
+document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));

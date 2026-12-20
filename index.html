@@ -3,273 +3,372 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Andrei Vasile Ciubara - Economics, Management and Computer Science Student at Bocconi University">
-  <title>Andrei Vasile Ciubara | Portfolio</title>
-  <link rel="icon" type="image/x-icon" href="assets/bb.ico">
-  
-  <!-- Link to your CSS -->
+  <title>Andrei Vasile Ciubara</title>
+  <meta name="description" content="Andrei Vasile Ciubara: BSc in Economics, Management and Computer Science at Bocconi University. Mathematics, computer science and AI.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://andreiciubara.me/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://andreiciubara.me/">
+  <meta property="og:title" content="Andrei Vasile Ciubara">
+  <meta property="og:description" content="BSc in Economics, Management and Computer Science at Bocconi University. Mathematics, computer science and AI.">
+  <meta property="og:image" content="https://andreiciubara.me/assets/andrei-480.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/cmu-serif-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  
-  <!-- Google Fonts: Inter for a clean, professional, financial-tech aesthetic -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- ================= HEADER & NAVIGATION ================= -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container nav-wrapper">
-      <div class="logo">
-        <a href="#hero">Andrei <span class="highlight">Ciubara</span></a>
-      </div>
+      <a class="logo" href="#top">Andrei Ciubara</a>
 
-      <button class="mobile-menu-btn" aria-label="Toggle navigation">
-        ☰
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.5"/></svg>
       </button>
 
-      <nav class="main-nav">
-        <ul class="nav-links">
+      <nav aria-label="Sections">
+        <ul class="nav-links" id="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#associations">Associations</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact" class="btn-nav">Contact</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
-  <section id="hero" class="hero-section">
-    <div class="container hero-content">
-      <div class="hero-text">
-        <p class="greeting">Welcome, I am</p>
+  <main id="main">
+
+    <!-- ================= TITLE ================= -->
+    <section id="top" class="hero">
+      <div class="container">
+        <img class="portrait" src="assets/andrei-480.jpg" width="480" height="480" alt="Portrait of Andrei Vasile Ciubara">
+        <p class="tagline">Math · CS · AI</p>
         <h1>Andrei Vasile Ciubara</h1>
-        <h2 class="subtitle">Bsc in Economics, Management, and Computer Science. (in progress)</h2>
-        <p class="hero-description">
-          Bocconi University student bridging the gap between code and capital.
+        <p class="roles">
+          <span class="role role-a">BSc in Econ &amp; CS @ Bocconi</span>
+          <span class="role role-b">BAINSA · TEF Ignition · incoming Data &amp; AI intern @ Spods</span>
         </p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">View My Projects</a>
-        </div>
+        <p class="hero-links">
+          <a href="https://github.com/AndreiCiubara">GitHub</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/andreivasileciubara">LinkedIn</a><span aria-hidden="true">·</span><a href="mailto:andreiciubara1@gmail.com">Email</a><span aria-hidden="true">·</span><span>Milan, Italy</span>
+        </p>
       </div>
-      <div class="hero-image">
-        <!-- Media Placeholder: Add a professional headshot (suit/tie or smart casual) -->
-        <img src="assets/andrei.jpg" alt="Andrei Vasile Ciubara Headshot" class="profile-img">
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= ABOUT & MEDIA HIGHLIGHTS ================= -->
-  <section id="about" class="about-section">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            With native proficiency in Italian and Romanian, and fluent English, I thrive in international, multidisciplinary environments. My academic and professional journey is driven by a passion for mathematical modeling and algorithm design.
-          </p>
-          <p>
-            Beyond academia, I maintain a strong discipline through personal interests. I have played football for over 10 years and actively enjoy running. I am also deeply interested in chess, reading non-fiction, and personal finance.
-          </p>
-        </div>
-        <div class="about-media-gallery">
-          <!-- Media Placeholders: Create a small grid of lifestyle/professional images -->
-          <img src="assets/bocconi.jpg" alt="Bocconi University Campus" class="gallery-img">
-          <img src="assets/ft.jpg" alt="Playing Football" class="gallery-img">
+    <!-- ================= ABOUT ================= -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <div class="prose">
+          <p>I have a strong interest in Mathematics and problem solving, and I dedicate much of my free time to Research and independent projects.</p>
+          <p>I'm aware that I still have a great deal to learn, but I'm intellectually curious and motivated by challenging problems that demand sustained effort.</p>
+          <p>Outside of my academic work, I'm passionate about Chess and Artificial Intelligence.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= EDUCATION SECTION ================= -->
-  <section id="education" class="education-section bg-alt">
-    <div class="container">
-      <h2 class="section-title">Education</h2>
-      <div class="timeline">
-        
-        <div class="timeline-item">
-          <div class="timeline-date">Expected Graduation: 2029</div>
-          <div class="timeline-content">
-            <h3>Bachelor of Science in Economics, Management and Computer Science</h3>
-            <h4>Bocconi University | Milan, MI</h4>
-            <p>Relevant Coursework: Mathematics, Statistics, Computer Programming, ML, Economics.</p>
+    <!-- ================= EDUCATION ================= -->
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+
+        <article class="entry">
+          <div class="entry-line">
+            <h3>Bocconi University</h3>
+            <span class="entry-meta">Milan, Italy</span>
           </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">Sep 2021 - Jun 2026</div>
-          <div class="timeline-content">
-            <h3>Business Economics & Computer Science</h3>
-            <h4>IIS Luca Pacioli | Crema, CR</h4>
-            <p>Relevant Coursework: Business Studies, Economics, Computer Science, Law.</p>
+          <div class="entry-line">
+            <span class="entry-role">Bachelor of Science in Economics, Management and Computer Science</span>
+            <span class="entry-meta">Sep 2026 – 2029 (expected)</span>
           </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= WORK EXPERIENCE SECTION ================= -->
-  <section id="experience" class="experience-section">
-    <div class="container">
-      <h2 class="section-title">Professional Experience</h2>
-      <div class="experience-grid">
-
-        <div class="job-card">
-          <div class="job-header">
-            <h3>Summer Intern</h3>
-            <span class="job-date">May 2025 - Jun 2025</span>
-          </div>
-          <h4>Fondazione Pietro Zoncada | Borghetto Lodigiano, LO</h4>
-          <ul class="job-achievements">
-            <li>Automated reporting processes by developing dynamic models in Microsoft Excel.</li>
-            <li>Reduced operational data processing and reconciliation times by 20%.</li>
-            <li>Managed and reconciled complex financial and health data sets to ensure reporting accuracy.</li>
+          <ul>
+            <li>Recipient of the Erdit Hoxha Scholarship (named for a Goldman Sachs Partner): full tuition for all three years, plus access to private events and opportunities.</li>
+            <li>Relevant coursework: Mathematics, Statistics, Computer Programming, Machine Learning, Economics.</li>
           </ul>
-        </div>
+        </article>
 
-        <div class="job-card">
-          <div class="job-header">
-            <h3>Private Mathematics & Computer Science Tutor</h3>
-            <span class="job-date">Sep 2024 - Present</span>
+        <article class="entry">
+          <div class="entry-line">
+            <h3>IIS Luca Pacioli</h3>
+            <span class="entry-meta">Crema, Italy</span>
           </div>
-          <h4>Self-employed / Volunteer | Crema, CR</h4>
-          <ul class="job-achievements">
-            <li>Mentored students in mathematics and computer science concepts.</li>
-            <li>Improved their test grades by an average of 2 out of 10 points.</li>
+          <div class="entry-line">
+            <span class="entry-role">High School Diploma, Business Economics &amp; Computer Science</span>
+            <span class="entry-meta">Sep 2021 – Jun 2026</span>
+          </div>
+          <ul>
+            <li>Won the regional “Dote Merito” prize and a three-year merit scholarship from Intraprendere Consulting.</li>
           </ul>
-        </div>
-
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= PROJECTS SECTION ================= -->
-  <section id="projects" class="projects-section bg-alt">
-    <div class="container">
-      <h2 class="section-title">Key Projects & Research</h2>
-      <div class="project-grid">
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
 
-        <!-- PROJECT 1: Quant Portfolio -->
-        <article class="project-card">
-          <div class="project-media">
-            <!-- Media Placeholder: Graph/Chart of risk-adjusted returns -->
-            <img src="assets/bsqf.png" alt="Quantitative Portfolio Performance Chart">
+        <article class="entry">
+          <div class="entry-line">
+            <h3>Spods <span class="entry-note">· AI for Talent Acquisition Startup</span></h3>
+            <span class="entry-meta">Milan, Italy</span>
           </div>
-          <div class="project-info">
-            <h3>Quantitative Portfolio Builder</h3>
-            <h4>Bocconi Students for Quantitative Finance (Remote) | Jun 2026 - Present</h4>
-            <p>Programmed a quantitative portfolio allocation tool in Python integrating Markowitz and Black-Litterman models. Optimized risk-adjusted returns and incorporated market-implied prior returns for dynamic asset management.</p>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Quantitative Finance</span>
-              <span class="tag">Financial Modeling</span>
-            </div>
+          <div class="entry-line">
+            <span class="entry-role">Incoming Data &amp; AI Intern</span>
+            <span class="entry-meta">From Feb 2027</span>
           </div>
         </article>
 
-        <!-- PROJECT 2: StartLab -->
-        <article class="project-card">
-          <div class="project-media">
-            <!-- Media Placeholder: Resolvo Logo or pitch deck slide -->
-            <img src="assets/sl.jpg" alt="Resolvo Platform Pitch Deck">
+        <article class="entry">
+          <div class="entry-line">
+            <h3>Tech Europe Foundation <span class="entry-note">· TEF Ignition</span></h3>
+            <span class="entry-meta">Milan, Italy</span>
           </div>
-          <div class="project-info">
-            <h3>Resolvo: Business Plan & Technical Architecture</h3>
-            <h4>StartLab Competition | Feb 2026</h4>
-            <p>Captain of a multidisciplinary team of 4 members. Achieved 1st Rank out of 50 teams. Developed a business plan and technical architecture for Resolvo, a digital platform that enables companies finding freelancers to solve technical problems.</p>
-            <div class="project-tags">
-              <span class="tag">Leadership</span>
-              <span class="tag">Business Strategy</span>
-              <span class="tag">System Architecture</span>
-            </div>
+          <div class="entry-line">
+            <span class="entry-role">Fellow</span>
+            <span class="entry-meta">Oct 2026 – Present</span>
           </div>
+          <ul>
+            <li>Selected for a 7-week Bocconi × PoliMi startup program mentored by experienced entrepreneurs.</li>
+          </ul>
         </article>
 
-        <!-- PROJECT 3: Math Modeling -->
-        <article class="project-card">
-          <div class="project-media">
-            <!-- Media Placeholder: Code snippet or algorithm flowchart -->
-            <img src="assets/unimi.jpg" alt="Combinatorial Algorithm Flowchart">
+        <article class="entry">
+          <div class="entry-line">
+            <h3>Fondazione Pietro Zoncada</h3>
+            <span class="entry-meta">Lodi, Italy</span>
           </div>
-          <div class="project-info">
-            <h3>Mathematical Modeling Optimization</h3>
-            <h4>Operations Research Lab | Apr 2026</h4>
-            <p>Built complex mathematical models in collaboration with Prof. Righini (UniMi) to solve real-world problems. Programmed linear and combinatorial algorithms in Gusek to evaluate and optimize scenarios.</p>
-            <div class="project-tags">
-              <span class="tag">Gusek</span>
-              <span class="tag">Operations Research</span>
-              <span class="tag">Linear Algorithms</span>
-            </div>
+          <div class="entry-line">
+            <span class="entry-role">Summer Intern</span>
+            <span class="entry-meta">May 2025 – Jun 2025</span>
           </div>
+          <ul>
+            <li>Reconciled complex financial and health data and automated reporting with dynamic Excel models, reducing data processing and reconciliation time by 20%.</li>
+          </ul>
         </article>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SKILLS SECTION ================= -->
-  <section id="skills" class="skills-section">
-    <div class="container">
-      <h2 class="section-title">Technical Expertise</h2>
-      <div class="skills-grid">
-        
-        <div class="skill-category">
-          <h3>Programming Languages</h3>
-          <ul class="skill-list">
-            <li>Python</li>
-            <li>C</li>
-            <li>PHP</li>
-            <li>JavaScript</li>
-            <li>HTML/CSS</li>
+        <article class="entry">
+          <div class="entry-line">
+            <h3>Private Tutoring <span class="entry-note">· Mathematics &amp; Computer Science</span></h3>
+            <span class="entry-meta">Crema, Italy</span>
+          </div>
+          <div class="entry-line">
+            <span class="entry-role">Tutor</span>
+            <span class="entry-meta">Sep 2024 – Present</span>
+          </div>
+          <ul>
+            <li>Mentored students in mathematics and computer science, improving their test grades by an average of 2 out of 10 points.</li>
           </ul>
-        </div>
-
-        <div class="skill-category">
-          <h3>Tools & Frameworks</h3>
-          <ul class="skill-list">
-            <li>SQL</li>
-            <li>phpMyAdmin</li>
-            <li>GitHub</li>
-            <li>Cisco Packet Tracer</li>
-            <li>Gusek</li>
-            <li>Microsoft Office Suite</li>
-          </ul>
-        </div>
-
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= CONTACT SECTION ================= -->
-  <section id="contact" class="contact-section bg-alt">
-    <div class="container">
-      <h2 class="section-title">Get In Touch</h2>
-      <p class="contact-subtitle">Based in Milan, MI 20136.</p>
-      
-      <div class="contact-content">
-        <div class="contact-info">
-          <ul class="social-links">
-            <li><strong>Email:</strong> <a href="mailto:andreiciubara1@gmail.com">andreiciubara1@gmail.com</a></li>
-            <li><strong>GitHub:</strong> <a href="https://github.com/AndreiCiubara" target="_blank">github.com/AndreiCiubara</a></li>
-            <li><strong>Linkedin:</strong> <a href="https://www.linkedin.com/in/andreivasileciubara" target="_blank">linkedin.com/in/andreivasileciubara</a></li>
-          </ul>
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="cards">
+
+          <a class="card card-wide" href="https://github.com/AndreiCiubara/portfolio-lab">
+            <div class="card-head"><h3>portfolio-lab</h3><span class="card-corner" aria-hidden="true">↗</span></div>
+            <p>Markowitz, Ledoit–Wolf shrinkage, Black–Litterman and risk parity, implemented from first principles and evaluated out of sample on 58 years of US industry returns, net of trading costs and with significance tests.</p>
+            <p class="card-stack">Python · NumPy · cvxpy</p>
+          </a>
+
+          <a class="card" href="https://github.com/AndreiCiubara/MACH-P4radigm">
+            <div class="card-head"><h3>MACH · p4radigm</h3><span class="card-corner" aria-hidden="true">↗</span></div>
+            <p>Five autonomous AI agents running a simulated health authority, built in 19 hours at the Milano Agentic City Hackathon under live rule changes, outages, prompt injections and impostor agents. Repository owner, release lead and author of the hospital agent.</p>
+            <p class="card-stack">Python · LLM agents · Docker</p>
+          </a>
+
+          <div class="card">
+            <div class="card-head"><h3>Network Brain</h3><span class="card-corner card-private">private</span></div>
+            <p>Local-first relationship intelligence built on graph algorithms: decay scoring, Brandes betweenness, Tarjan cut vertices and modularity clustering.</p>
+            <p class="card-stack">TypeScript · Next.js · SQLite</p>
+          </div>
+
+          <a class="card" href="https://github.com/AurelianVIII/Katchy">
+            <div class="card-head"><h3>FocusAid</h3><span class="card-corner" aria-hidden="true">↗</span></div>
+            <p>“Catch me up” summaries of missed lecture moments, using an in-browser LLM and webcam attention tracking. Built at the BAINSA Hackathon; I led the summaries workstream and the integration.</p>
+            <p class="card-stack">TypeScript · WebLLM · MediaPipe</p>
+          </a>
+
+          <a class="card" href="https://github.com/AndreiCiubara/astraia-demo">
+            <div class="card-head"><h3>Astraia</h3><span class="card-corner" aria-hidden="true">↗</span></div>
+            <p>Guided CSRD sustainability-reporting assistant: five data-collection steps produce an ESRS-structured report.</p>
+            <p class="card-stack">Python · Flask · SQLite</p>
+          </a>
+
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= FOOTER ================= -->
+    <!-- ================= ASSOCIATIONS ================= -->
+    <section id="associations">
+      <div class="container">
+        <h2 class="section-title">Research &amp; associations</h2>
+
+        <article class="entry">
+          <div class="entry-line">
+            <h3>BAINSA <span class="entry-note">· Italy’s largest student-led AI research lab (7% acceptance rate)</span></h3>
+            <span class="entry-meta">Milan, Italy</span>
+          </div>
+          <div class="entry-line">
+            <span class="entry-role">Member, Analysis Division</span>
+            <span class="entry-meta">Oct 2026 – Present</span>
+          </div>
+          <ul>
+            <li>Presented Google DeepMind’s AlphaGeometry at the “AI for Scientific Discovery” talk, covering its neuro-symbolic proof search and synthetic-data training.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-line">
+            <h3>Bocconi Students for Quantitative Finance <span class="entry-note">· BSQF</span></h3>
+            <span class="entry-meta">Milan, Italy</span>
+          </div>
+          <div class="entry-line">
+            <span class="entry-role">Student Researcher</span>
+            <span class="entry-meta">Oct 2026 – Present</span>
+          </div>
+          <div class="entry-line">
+            <span class="entry-role">Quantitative Developer</span>
+            <span class="entry-meta">Jun 2026 – Oct 2026</span>
+          </div>
+          <ul>
+            <li>Built a Portfolio Optimizer in Python using Markowitz mean–variance and Black–Litterman models.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-line">
+            <h3>Bocconi Students for Machine Learning <span class="entry-note">· BSML</span></h3>
+            <span class="entry-meta">Milan, Italy</span>
+          </div>
+          <div class="entry-line">
+            <span class="entry-role">Member</span>
+            <span class="entry-meta">Oct 2026 – Present</span>
+          </div>
+          <ul>
+            <li>Developing ML models to classify the pathogenicity of genetic variants in rare diseases, distinguishing disease-causing mutations from benign ones.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-line">
+            <h3>Operations Research Lab <span class="entry-note">· Mathematical Modelling &amp; Optimization</span></h3>
+          </div>
+          <div class="entry-line">
+            <span class="entry-role">Student Researcher</span>
+            <span class="entry-meta">Apr 2026</span>
+          </div>
+          <ul>
+            <li>Built optimization models with Prof. Righini (University of Milan), coding linear and combinatorial algorithms in GUSEK.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-line">
+            <h3>Resolvo <span class="entry-note">· StartLab Competition</span></h3>
+          </div>
+          <div class="entry-line">
+            <span class="entry-role">Team Captain</span>
+            <span class="entry-meta">Nov 2025 – Feb 2026</span>
+          </div>
+          <ul>
+            <li>Ranked 1st out of 50+ teams; led a team of four to develop the business plan and technical architecture of Resolvo, a platform that connects companies with freelancers who solve their technical problems.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-line">
+            <h3>TheHackLab</h3>
+            <span class="entry-meta">Milan, Italy</span>
+          </div>
+          <div class="entry-line">
+            <span class="entry-role">Member</span>
+            <span class="entry-meta">Oct 2026 – Present</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills &amp; interests</h2>
+        <dl class="skills">
+          <div class="skill-row">
+            <dt>Programming</dt>
+            <dd><ul class="tags"><li>Python</li><li>C</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>PHP</li><li>HTML/CSS</li></ul></dd>
+          </div>
+          <div class="skill-row">
+            <dt>Computer science</dt>
+            <dd><ul class="tags"><li>Algorithm design &amp; complexity analysis</li><li>Data structures</li></ul></dd>
+          </div>
+          <div class="skill-row">
+            <dt>Quantitative methods</dt>
+            <dd><ul class="tags"><li>NumPy</li><li>pandas</li><li>Portfolio optimisation</li><li>Linear &amp; integer programming</li><li>Excel modelling</li></ul></dd>
+          </div>
+          <div class="skill-row">
+            <dt>AI &amp; software</dt>
+            <dd><ul class="tags"><li>LLM agents</li><li>Next.js</li><li>React</li><li>Flask</li><li>SQLite</li><li>Docker</li><li>Git</li><li>Vitest</li></ul></dd>
+          </div>
+          <div class="skill-row">
+            <dt>Tools</dt>
+            <dd><ul class="tags"><li>GitHub</li><li>phpMyAdmin</li><li>GUSEK</li><li>Cisco Packet Tracer</li><li>Microsoft Office</li></ul></dd>
+          </div>
+          <div class="skill-row">
+            <dt>Languages</dt>
+            <dd><ul class="tags"><li>Italian (native)</li><li>Romanian (native)</li><li>English (fluent)</li></ul></dd>
+          </div>
+          <div class="skill-row">
+            <dt>Certifications</dt>
+            <dd><ul class="tags"><li>CS50x, Harvard University</li></ul></dd>
+          </div>
+          <div class="skill-row">
+            <dt>Interests</dt>
+            <dd><ul class="tags"><li>Football (10+ years)</li><li>Running</li><li>Chess (club member)</li><li>AI</li><li>Non-fiction</li><li>Personal finance</li></ul></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <dl class="contact">
+          <div><dt>Email</dt><dd><a href="mailto:andreiciubara1@gmail.com">andreiciubara1@gmail.com</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/andreivasileciubara">linkedin.com/in/andreivasileciubara</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/AndreiCiubara">github.com/AndreiCiubara</a></dd></div>
+          <div><dt>Based in</dt><dd>Milan, Italy</dd></div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 Andrei Vasile Ciubara. Built from scratch.</p>
+      <p>© 2026 Andrei Vasile Ciubara. Built from scratch.</p>
     </div>
   </footer>
 
-  <!-- Link to your JS -->
   <script src="script.js"></script>
 </body>
 </html>
