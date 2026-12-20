@@ -271,7 +271,6 @@ section:last-of-type { padding-bottom: 72px; }
   background: var(--rule);
 }
 
-.prose p { max-width: 68ch; }
 .prose p + p { margin-top: 14px; }
 .prose { color: var(--ink); font-size: 1.05rem; }
 
@@ -374,7 +373,7 @@ a.card:hover { border-color: var(--border-hover); transform: translateY(-1px); }
 a.card:hover .card-corner { color: var(--ink); }
 .card-private { font-style: italic; font-size: 0.9rem; }
 
-.card p { font-size: 0.95rem; line-height: 1.6; max-width: 72ch; }
+.card p { font-size: 0.95rem; line-height: 1.6; }
 
 .card .card-stack {
   margin-top: auto;
@@ -461,7 +460,6 @@ a.card:hover .card-corner { color: var(--ink); }
 .legal .updated { color: var(--ink-3); font-size: 0.9rem; margin-bottom: 36px; }
 .legal section { padding: 0; }
 .legal h2 { font-size: 1.3rem; margin: 36px 0 10px; }
-.legal p, .legal li { max-width: 68ch; }
 .legal p + p { margin-top: 12px; }
 .legal ul { list-style: disc; padding-left: 20px; }
 .legal li + li { margin-top: 6px; }
