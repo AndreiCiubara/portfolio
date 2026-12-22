@@ -24,7 +24,10 @@
 
   <header class="site-header">
     <div class="container nav-wrapper">
-      <a class="logo" href="./">Andrei Ciubara</a>
+      <a class="logo" href="./" aria-label="Andrei Ciubara, home">
+        <svg class="mark" viewBox="0 0 128.43 100" aria-hidden="true"><path d="M0 100 35.26 0H42.26L82 100H67L53.69 66.5H16.81L5 100ZM51.7 61.5 34.15 17.33 18.58 61.5ZM128.43 28V33H112.43C100.88 33 91.4 45.55 90.5 61.5H76.52C77.8 42.78 93.39 28 112.43 28ZM90.5 66.5C91.4 82.45 100.88 95 112.43 95H128.43V100H112.43C93.39 100 77.8 85.22 76.52 66.5Z"/><path class="mark-mid" d="M76.52 66.5C76.46 65.67 76.43 64.84 76.43 64C76.43 63.16 76.46 62.33 76.52 61.5H90.5C90.45 62.32 90.43 63.16 90.43 64C90.43 64.84 90.45 65.68 90.5 66.5H76.52Z"/><path class="mark-gap" d="M68.69 66.5 66.7 61.5H76.43V66.5H68.69Z"/><path class="mark-bar" d="M90.5 66.5C90.45 65.68 90.43 64.84 90.43 64C90.43 63.16 90.45 62.32 90.5 61.5H128.43V66.5H90.5Z"/></svg>
+        <span class="logo-name">Andrei Ciubara</span>
+      </a>
       <a class="nav-back" href="./">Back to the site</a>
     </div>
   </header>
@@ -32,7 +35,7 @@
   <main id="main" class="legal">
     <div class="container">
       <h1>Privacy and cookies</h1>
-      <p class="updated">Last updated: 20 December 2026</p>
+      <p class="updated">Last updated: 22 December 2026</p>
 
       <section class="prose">
         <p>This is a personal, non-commercial website. It has no accounts, no forms, no comments, no analytics and no advertising. This page explains what little personal data is involved when you visit it, as required by the EU General Data Protection Regulation (GDPR) and the Italian Privacy Code.</p>
@@ -45,8 +48,9 @@
 
       <section class="prose">
         <h2>Cookies and similar technologies</h2>
-        <p>This site does not set any cookies and does not use local storage, session storage, fingerprinting, tracking pixels or any similar technology. Nothing is stored on or read from your device beyond what your browser needs to display the page, so there is no cookie banner and no consent to give.</p>
-        <p>The site embeds no third-party content: fonts, images and scripts are all served from this domain. The small script on the page only opens the menu on narrow screens, highlights the section you are reading and loads the project figures when you scroll to them. It sends nothing anywhere.</p>
+        <p>This site does not set any cookies and does not use local storage, session storage, fingerprinting, tracking pixels or any similar technology. Your browser may keep the files of the site in its ordinary cache, as it does for every website. There is therefore no cookie banner, and no consent to give.</p>
+        <p>The site loads nothing from other websites: fonts, images, data and scripts are all served from this domain. The scripts draw the figures. Everything in them, from the theorem prover to the network algorithms, is computed on your own device. To suit you, the page reacts to the size of your screen, to light or dark mode and to the reduced-motion setting, and some figures time their own calculations and show you the result. What you click or drag stays in the page and is gone when you close it. Nothing is sent anywhere.</p>
+        <p>The button beside the email address copies that address to your clipboard, only when you press it.</p>
       </section>
 
       <section class="prose">
@@ -71,9 +75,20 @@
       </section>
 
       <section class="prose">
-        <h2>Copyright</h2>
-        <p>© 2026 Andrei Vasile Ciubara. All rights reserved. The text, photographs, figures and design of this site may not be copied or reused without my written permission.</p>
-        <p>Source code in the linked repositories is available under the license stated in each repository. The fonts are CMU Serif and Inter, both used under the SIL Open Font License 1.1 (<a href="assets/fonts/LICENSE-CMU-Serif.txt">CMU Serif license</a>, <a href="assets/fonts/LICENSE-Inter.txt">Inter license</a>). Names of universities, companies and associations belong to their owners and appear here only to describe my education and experience.</p>
+        <h2>Copyright and credits</h2>
+        <p>© 2026 Andrei Vasile Ciubara. All rights reserved. The text, photographs, logo, figures and design of this site may not be copied or reused without my written permission. Source code in the linked repositories is available under the license stated in each repository.</p>
+        <p>Names, logos and trademarks of universities, companies, associations, programming languages and tools belong to their owners. They appear here only to describe my education, experience and skills, and do not mean that their owners endorse this site. The site also uses, with thanks:</p>
+        <ul>
+          <li>The fonts CMU Serif, CMU Typewriter and Inter, under the SIL Open Font License 1.1 (<a href="assets/fonts/LICENSE-CMU-Serif.txt">CMU license</a>, <a href="assets/fonts/LICENSE-Inter.txt">Inter license</a>), and Latin Modern Math, reduced to the characters in use, under the <a href="assets/fonts/LICENSE-Latin-Modern-Math.txt">GUST Font License</a>.</li>
+          <li>Logos of languages and tools from <a href="https://simpleicons.org/">Simple Icons</a> (CC0), and outlines of chess pieces from <a href="https://ctan.org/pkg/skaknew">SkakNew</a> by Ulrich Dirr, under the <a href="https://www.latex-project.org/lppl/">LaTeX Project Public License</a>.</li>
+          <li>The 30 olympiad problems of <a href="https://github.com/google-deepmind/alphageometry">IMO-AG-30</a>, © 2023 DeepMind Technologies Limited, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, converted to another file format.</li>
+          <li>US industry returns from <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Kenneth R. French’s Data Library</a>, S&amp;P 500 prices as distributed with the <a href="https://github.com/bashtage/arch">arch</a> package, and coastlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).</li>
+        </ul>
+      </section>
+
+      <section class="prose">
+        <h2>About the figures</h2>
+        <p>The finance figures show studies of past data. They are not investment advice, and past results say nothing certain about the future. The network, the citizens and the company in the Network Brain, MACH and Astraia figures are invented; any resemblance to real people or companies is a coincidence.</p>
       </section>
 
       <section class="prose">
@@ -85,6 +100,7 @@
 
   <footer class="site-footer">
     <div class="container">
+      <p class="qed" aria-hidden="true">∎</p>
       <p>© 2026 Andrei Vasile Ciubara. All rights reserved. Built from scratch.</p>
       <p><a href="privacy.html" aria-current="page">Privacy and cookies</a> · This site uses no cookies or trackers.</p>
     </div>
