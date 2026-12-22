@@ -1,5 +1,6 @@
 // The opening figure: a portrait made of some fourteen thousand mathematical symbols, drawn in one call by WebGL 2.
 // The same symbols also build the Hopf fibration (Math), a Hilbert curve (CS) and a loss landscape (AI).
+import { unzip } from './data.js';
 import { C, PI, TAU, clamp, cos, ease, exp, hypot, lerp, sin } from './draw.js';
 import { motion, mount } from './figure.js';
 
@@ -133,7 +134,6 @@ void main() { vec2 q = (p - frame.xy) / frame.z - shift - vec2(0., 2.) + vec2(19
 
 /* ---- data ---- */
 
-const unzip = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
 const picture = async url => { const i = new Image(); i.src = url; await i.decode(); return i; };
 
 async function read(theme, info) {

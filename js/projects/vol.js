@@ -95,10 +95,13 @@ export default async function (host) {
   /* ---- the day under the cursor: seven forecasts, the return that came, and the models in order of loss ---- */
 
   figures.push(mount($('.matrix'), fig => {
-    let small, l, r, top, base, rows, gap, seat = null, width = 0;
+    let small, l, r, top, base, rows, gap, seat = null, width = 0, day = 0, calm = 0;
     return {
       layout(w, h) { if (w !== width) { width = w; reserve(); } small = w < 420; l = small ? 16 : 28; r = w - l; top = 6; base = h * .43; rows = base + (small ? 49 : 50); gap = (h - rows - 14) / (M - 1); seat = null; },
-      step(dt) { const t = floor(now()) + 1, order = range(M).sort((a, b) => total[a][t] - total[b][t]), k = 1 - exp(-dt * 7); seat ??= range(M, m => order.indexOf(m)); order.forEach((m, i) => { seat[m] += (i - seat[m]) * k; }); }, // the rows change places, the best model on top
+      step(dt) { // the rows change places, the best model on top; while the years pass only twice a year, so that they can be read
+        const t = floor(now()) + 1; calm = t === day ? calm + dt : 0; day = t;
+        const u = scrub === null && calm < .2 && dt < 1 ? max(1, t - t % 126) : t, order = range(M).sort((a, b) => total[a][u] - total[b][u]), k = 1 - exp(-dt * 12); seat ??= range(M, m => order.indexOf(m)); order.forEach((m, i) => { seat[m] += (i - seat[m]) * k; });
+      },
       draw(g) {
         const t = floor(now()), X = x => lerp(l, r, (x + 11) / 22), size = small ? 11.5 : 13; let peak = 0; for (let m = 0; m < M; m++) peak = max(peak, density(0, sigma(m, t), nu(m, t))); const Y = d => base - (base - top) * .94 * d / max(peak, .12);
         for (const x of [-10, -5, 0, 5, 10]) { seg(g, X(x), base, X(x), base + 4); stroke(g, C.edge); text(g, `${x > 0 ? '+' : x < 0 ? '−' : ''}${abs(x)}%`, X(x), base + 14, { size: 11.5, color: C.ink3 }); } seg(g, l, base, r, base); stroke(g, C.edge);

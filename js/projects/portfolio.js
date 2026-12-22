@@ -59,7 +59,7 @@ export default async function (host) {
       for (let round = first || motion.still ? 4 : 1; round--;) labels.forEach((q, i) => { let best = Infinity; ways.forEach((way, k) => { const c = cost(i, way, k); if (c < best) { best = c; q.next = k; } }); q.way = q.next; });
       labels.forEach((q, i) => { const [x, y] = offset(i, ways[q.way]), k = first || motion.still ? 1 : .16; q.x += (x - q.x) * k; q.y += (y - q.y) * k; });
       labels.forEach((q, i) => { // a name that is in the way of another waits until there is room
-        const x = dots[i][0] + q.x, y = dots[i][1] + q.y, shut = labels.some((o, j) => j < i && o.a > .2 && abs(dots[j][0] + o.x - x) < (q.w + o.w) / 2 + 2 && abs(dots[j][1] + o.y - y) < 11) || big.some(([u, v]) => abs(u - x) < q.w / 2 + 4 && abs(v - y) < 9);
+        const x = dots[i][0] + q.x, y = dots[i][1] + q.y, shut = labels.some((o, j) => j < i && o.a > .2 && abs(dots[j][0] + o.x - x) < (q.w + o.w) / 2 + 4 && abs(dots[j][1] + o.y - y) < 12) || big.some(([u, v]) => abs(u - x) < q.w / 2 + 7 && abs(v - y) < 11);
         q.a = first || motion.still ? 1 : clamp(q.a + (shut ? -.2 : .07));
       });
     }
@@ -89,7 +89,13 @@ export default async function (host) {
         // Where the strategies stood on each of them
         for (let i = 0; i <= floor(q); i++) { const lag = T - i * every, s = far(lag), m = min(months - 1, i * every); for (let k = 0; k < S; k++) { const [x, y] = recede(X(place[k][0][m]), Y(place[k][1][m]), s), on = k === chosen; disc(g, x, y, (on ? 2.5 : 1.5) * s + .35); fill(g, fade(colour(k), clamp(lag / 9) * (on ? .95 : .5) * (.4 + .6 * s))); } }
 
-        for (const [label, [x, y], s, a] of decades) if (a) text(g, label, x - 7, y - 3, { size: (small ? 7 : 8.5) + 6 * s, align: 'right', color: fade(C.ink, a * (.4 + .5 * s)), halo: fade(ground, a), width: 4 });
+        // The years among them give way to the title and to the names in front
+        const dots = range(N, i => [X(at(D.vol, i, T)), Y(at(D.mean, i, T))]), title = small ? 226 : 292, apart = (x, y, w, u, v, W, H) => clamp(max(abs(u - x) - (w + W) / 2, abs(v - y) - (10 + H) / 2) / 8);
+        for (const [label, [x, y], s, a] of decades) {
+          const size = (small ? 7 : 8.5) + 6 * s, w = 2 * size, u = x - 7 - w / 2; let k = a * apart(u, y - 3, w, 20 + title / 2, 37, title, 46);
+          if (!small) labels?.forEach((o, i) => { k *= 1 - o.a * (1 - apart(u, y - 3, w, dots[i][0] + o.x, dots[i][1] + o.y, o.w, 10)); });
+          if (k > .02) text(g, label, x - 7, y - 3, { size, align: 'right', color: fade(C.ink, k * (.4 + .5 * s)), halo: fade(ground, k), width: 4 });
+        }
 
         // The month itself: an ordinary chart
         const c = curve(q); line(g, c); g.lineTo(c.at(-1)[0], b); g.lineTo(c[0][0], b); g.closePath(); fill(g, fade(ground, .8));
@@ -98,7 +104,7 @@ export default async function (host) {
         seg(g, l, b, r, b); stroke(g, C.edge); text(g, 'risk in a year', small ? r : 10, b + 16, { size: 12.5, style: 'italic', align: small ? 'right' : 'left', color: C.ink3 }); if (!small) text(g, 'return over cash in a year', l + 2, t - 13, { size: 12.5, style: 'italic', align: 'left', color: C.ink3, halo: ground });
         // The feasible region: random mixes of the twelve
         const V = covariance(T); g.beginPath(); for (let c = 0; c < cloud; c += small ? 2 : 1) { let v = 0, m = 0; for (let i = 0; i < N; i++) { const w = mixes[c * N + i]; if (w < 1e-3) continue; const row = V[i]; let sum = .5 * w * row[i]; for (let j = 0; j < i; j++) sum += mixes[c * N + j] * row[j]; v += 2 * w * sum; m += w * at(D.mean, i, T); } const x = X(sqrt(v)), y = Y(m); g.rect(x - .6, y - .6, 1.2, 1.2); } fill(g, fade(C.ink, .3));
-        const spot = i => [X(at(D.vol, i, T)), Y(at(D.mean, i, T))], dots = range(N, spot); settle(g, dots, range(S, s => [X(at2(place[s][0], T)), Y(at2(place[s][1], T))]), c);
+        settle(g, dots, range(S, s => [X(at2(place[s][0], T)), Y(at2(place[s][1], T))]), c);
         // The line from cash through the portfolio with the highest Sharpe ratio
         const [sx, sy] = [at2(place[3][0], T), at2(place[3][1], T)]; if (sy > 0) { const m = sy / sx, u = min(v1, r1 / m); seg(g, X(v0), Y(m * v0), X(u), Y(m * u)); stroke(g, fade(C.c4, .8), 1, [2, 5]); }
         if (pair) { // two industries: every mix of them, short positions dotted
@@ -154,14 +160,12 @@ export default async function (host) {
   /* ---- growth of one dollar on a logarithmic scale, and the weights below on the same axis ---- */
 
   figures.push(mount($('.score'), fig => {
-    let l, r, a, b, c, e, small, tags, gap; const X = t => lerp(l, r, t / (months - 1)), Y = v => lerp(b, a, (v + .12) / 3.12), when = p => clamp((p.x - l) / (r - l)) * (months - 1);
+    const ranking = range(S + 1).sort((p, q) => stats[q][4] - stats[p][4]); // the names at the right keep the order of the end
+    let l, r, a, b, c, e, small, gap; const X = t => lerp(l, r, t / (months - 1)), Y = v => lerp(b, a, (v + .12) / 3.12), when = p => clamp((p.x - l) / (r - l)) * (months - 1);
     const path = (s, from, to) => { const p = []; for (let t = from; t < to; t += small ? 3 : 1) p.push([X(t), Y(at(D.wealth, s, t))]); p.push([X(to), Y(at(D.wealth, s, to))]); return p; };
     return {
       layout(w, h) {
-        small = w < 620; l = small ? 40 : 62; r = w - (small ? 84 : 168); a = 14; b = h * .57; c = b + 14; e = h - 24; gap = small ? 14 : 17; tags = null;
-      },
-      step(dt) { // the names at the right in the order of the moment
-        const T = now(), order = range(S + 1).sort((p, q) => at(D.wealth, q, T) - at(D.wealth, p, T)), k = 1 - exp(-dt * 6); tags ??= order.map((_, s) => a + 4 + gap * order.indexOf(s)); order.forEach((s, i) => { tags[s] += (a + 4 + gap * i - tags[s]) * k; });
+        small = w < 620; l = small ? 40 : 62; r = w - (small ? 84 : 168); a = 14; b = h * .57; c = b + 14; e = h - 24; gap = small ? 14 : 17;
       },
       move(p) { if (p.x > l - 20 && p.x < r + 20) { scrub = when(p); if (p.down) T = scrub; } else scrub = null; refresh(); figures.forEach(f => f.redraw()); },
       down(p) { T = scrub = when(p); rest = 0; back = intro = false; refresh(); figures.forEach(f => f.redraw()); }, up(p) { T = when(p); if (p.type !== 'mouse') scrub = null; }, leave() { scrub = null; refresh(); figures.forEach(f => f.redraw()); },
@@ -179,7 +183,7 @@ export default async function (host) {
         });
         box(g, X(T), c, r - X(T), e - c); fill(g, fade(fig.ground, .62));
         text(g, small ? 'weights' : `weights of ${strategies[chosen]}`, r + 10, (c + e) / 2, { size, style: 'italic', align: 'left', color: C.ink3 });
-        const x = X(T); seg(g, x, a - 6, x, e); stroke(g, C.ink, 1); for (const s of [5, ...range(S).filter(k => k !== chosen), chosen]) { const v = at(D.wealth, s, T), y = tags?.[s] ?? 0, v1 = T >= months - 1 ? stats[s][4] : 10 ** v; disc(g, x, Y(v), s === chosen ? 4.5 : 3.2); fill(g, s === 5 ? C.ink3 : colour(s)); stroke(g, fig.ground, 1.5); disc(g, r + 15, y, 3.2); fill(g, s === 5 ? C.ink3 : colour(s)); text(g, money(v1), r + 25, y, { size, align: 'left', color: s === chosen ? C.ink : C.ink2 }); if (!small) text(g, strategies[s], r + 68, y, { size, align: 'left', color: s === chosen ? C.ink : C.ink3 }); }
+        const x = X(T); seg(g, x, a - 6, x, e); stroke(g, C.ink, 1); for (const s of [5, ...range(S).filter(k => k !== chosen), chosen]) { const v = at(D.wealth, s, T), y = a + 4 + gap * ranking.indexOf(s), v1 = T >= months - 1 ? stats[s][4] : 10 ** v; disc(g, x, Y(v), s === chosen ? 4.5 : 3.2); fill(g, s === 5 ? C.ink3 : colour(s)); stroke(g, fig.ground, 1.5); disc(g, r + 15, y, 3.2); fill(g, s === 5 ? C.ink3 : colour(s)); text(g, money(v1), r + 25, y, { size, align: 'left', color: s === chosen ? C.ink : C.ink2 }); if (!small) text(g, strategies[s], r + 68, y, { size, align: 'left', color: s === chosen ? C.ink : C.ink3 }); }
       },
       hover: true,
     };
