@@ -144,7 +144,7 @@ html:not(.js) .motion-btn { display: none; }
 
 /* Everything here follows the height of the window too, so that the labels below stay in view */
 .hero-text { position: relative; z-index: 2; align-self: center; max-width: min(36rem, 43vw); padding: clamp(16px, 4svh, 36px) 0 clamp(14px, 3svh, 28px); }
-.hero h1 { font-size: clamp(4rem, min(10.4vw, 16.6svh), 10.5rem); line-height: 0.86; letter-spacing: -0.022em; margin-left: -0.035em; }
+.hero h1 { font-size: clamp(3rem, min(7.8vw, 12.45svh), 7.875rem); line-height: 0.86; letter-spacing: -0.022em; margin-left: -0.035em; }
 .hero h1 span { display: block; }
 
 .intro { margin-top: clamp(14px, 3.4svh, 1.5em); font-size: clamp(1.2rem, min(1.72vw, 3.05svh), 1.55rem); line-height: 1.38; color: var(--ink); text-wrap: pretty; }
@@ -438,7 +438,7 @@ html:not(.js) .copy-btn { display: none; }
 @media (max-width: 980px) {
   .hero-grid { min-height: 0; grid-template-rows: none; }
   .hero-text { max-width: 40rem; padding: 56px 0 28px; }
-  .hero h1 { font-size: clamp(4.4rem, 17vw, 9rem); }
+  .hero h1 { font-size: clamp(3.3rem, 12.75vw, 6.75rem); }
   .intro { margin-top: 1.5em; font-size: 1.25rem; }
   .hero-links { margin-top: 26px; }
   .portrait-box { position: static; width: min(100%, 680px); margin: 0 auto; }
@@ -498,7 +498,7 @@ html:not(.js) .copy-btn { display: none; }
   .section-head { margin-bottom: 36px; }
   .section-head h2 { font-size: min(3rem, 13vw); }
   .hero-text { padding-top: 40px; }
-  .hero h1 { font-size: 24vw; }
+  .hero h1 { font-size: 18vw; }
   .intro { font-size: 1.3rem; }
   .shapes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
   .shapes button { padding-top: 7px; }
