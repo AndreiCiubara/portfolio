@@ -27,10 +27,10 @@ export default fig => {
       for (const k of [.8, 1.5, 2.15]) { ellipse(g, post.mu, L1, k); stroke(g, C.ink, k < 1 ? 1.6 : 1.1); }
       g.restore();
       const a = at(Pi), b = at(post.mu); disc(g, ...a, 3.4); fill(g, fig.ground); disc(g, ...a, 3.4); stroke(g, C.ink2, 1.2); if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 9) arrow(g, a[0] + (b[0] - a[0]) * .12, a[1] + (b[1] - a[1]) * .12, ...b, C.ink, 1.6, 8); fill(disc(g, ...b, 3.6), C.ink);
-      const tag = (s, [x, y], o) => text(g, s, x, y, { size: 14.5, style: 'italic', color: C.ink, halo: fig.ground, width: 5, ...o }), far = at([Pi[0] - 2.15 * L0[0] * .72, Pi[1] - 2.15 * (L0[2] * .72 + L0[3] * .69)]); tag('prior', [far[0] - 6, far[1] + 6], { align: 'right', color: C.ink3 });
+      const tag = (s, [x, y], o) => text(g, s, x, y, { size: 14.5, color: C.ink, halo: fig.ground, width: 5, ...o }), far = at([Pi[0] - 2.15 * L0[0] * .72, Pi[1] - 2.15 * (L0[2] * .72 + L0[3] * .69)]); tag('prior', [far[0] - 6, far[1] + 6], { align: 'right', color: C.ink3 });
       const v = .8 - Math.max(0, q), e = at([Math.min(.79, v), Math.min(.79, v) + q]); tag('view', [e[0] - 8, e[1] - 12], { align: 'right' }); tag('posterior', [b[0] + 14, b[1] + 20], { align: 'left' });
       /* what it does to the portfolio */
-      const small = fig.w < 460, x = X0 + W + (small ? 22 : 44), w = fig.w - x - (small ? 14 : 24); if (w < 60) return; const w0 = weights(Pi), w1 = weights(post.mu), y0 = 34; text(g, 'weights', x, y0 - 12, { size: 14.5, style: 'italic', align: 'left', color: C.ink3 });
+      const small = fig.w < 460, x = X0 + W + (small ? 22 : 44), w = fig.w - x - (small ? 14 : 24); if (w < 60) return; const w0 = weights(Pi), w1 = weights(post.mu), y0 = 34; text(g, 'weights', x, y0 - 12, { size: 14.5, align: 'left', color: C.ink3 });
       [0, 1].forEach(i => { const y = y0 + 22 + i * 58; tex(g, `w_${i + 1}`, x, y, { size: 17, align: 'left', color: C.ink }); const X = x + 32, len = w - 32 - 40; g.fillStyle = fade(C.ink3, .38); g.fillRect(X, y - 11, len * clamp(w0[i], 0, 1.2), 7); g.fillStyle = C.ink; g.fillRect(X, y - 1, len * clamp(w1[i], 0, 1.2), 9); text(g, `${Math.round(100 * w1[i])}%`, fig.w - (small ? 14 : 24), y + 3, { size: 15, align: 'right', color: C.ink }); });
       if (w > 170) { const y = fig.h - 78; tex(g, 'μ = Π + τΣP^{⊤}K^{−1}(q − PΠ)', x, y, { size: 15.5, align: 'left', color: C.ink }); tex(g, 'K = PτΣP^{⊤} + Ω', x, y + 26, { size: 15.5, align: 'left', color: C.ink2 }); }
     },

@@ -25,8 +25,8 @@
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <link rel="preload" href="assets/fonts/cmu-serif-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cmu-sans-demi-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cmu-sans-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
   <script type="module" src="js/main.js"></script>
@@ -38,7 +38,7 @@
   <header class="site-header">
     <div class="container nav-wrapper">
       <a class="logo" href="#top" aria-label="Andrei Ciubara, home">
-        <svg class="mark" viewBox="0 0 128.43 100" aria-hidden="true"><path d="M0 100 35.26 0H42.26L82 100H67L53.69 66.5H16.81L5 100ZM51.7 61.5 34.15 17.33 18.58 61.5ZM128.43 28V33H112.43C100.88 33 91.4 45.55 90.5 61.5H76.52C77.8 42.78 93.39 28 112.43 28ZM90.5 66.5C91.4 82.45 100.88 95 112.43 95H128.43V100H112.43C93.39 100 77.8 85.22 76.52 66.5Z"/><path class="mark-mid" d="M76.52 66.5C76.46 65.67 76.43 64.84 76.43 64C76.43 63.16 76.46 62.33 76.52 61.5H90.5C90.45 62.32 90.43 63.16 90.43 64C90.43 64.84 90.45 65.68 90.5 66.5H76.52Z"/><path class="mark-gap" d="M68.69 66.5 66.7 61.5H76.43V66.5H68.69Z"/><path class="mark-bar" d="M90.5 66.5C90.45 65.68 90.43 64.84 90.43 64C90.43 63.16 90.45 62.32 90.5 61.5H128.43V66.5H90.5Z"/></svg>
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M74.5 6.41A50 50 0 1 0 74.5 93.59V67.31A30 30 0 1 1 74.5 32.69Z"/><path class="stem" d="M80 0H100V100H80Z"/></svg>
         <span class="logo-name">Andrei Ciubara</span>
       </a>
 
@@ -60,10 +60,9 @@
       </button>
 
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2"/></svg>
       </button>
     </div>
-    <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
@@ -72,19 +71,12 @@
     <section id="top" class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
-          <p class="tagline" role="group" aria-label="Rearrange the symbols of the drawing">
-            <button type="button" data-shape="math">Math</button><span aria-hidden="true">·</span><button type="button" data-shape="cs">CS</button><span aria-hidden="true">·</span><button type="button" data-shape="ai">AI</button>
-          </p>
-          <h1>Andrei Vasile Ciubara</h1>
-          <p class="roles">
-            <span class="role role-a">BSc in Econ &amp; CS @ Bocconi</span>
-            <span class="role role-b"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bainsa"/></svg>BAINSA ·</span> <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tef"/></svg>TEF Ignition ·</span> <span>incoming Data &amp; AI intern <span class="keep">@ <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#spods"/></svg>Spods</span></span></span>
-          </p>
+          <h1><span>Andrei</span> <span>Vasile</span> <span>Ciubara</span></h1>
+          <p class="intro">I study Economics, Management and Computer Science at <span class="name"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bocconi"/></svg>Bocconi</span>. I am a member of <span class="name"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bainsa"/></svg>BAINSA</span>, a fellow at <span class="name"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tef"/></svg>TEF Ignition</span> and an incoming Data &amp; AI intern at <span class="name"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#spods"/></svg>Spods</span>.</p>
           <ul class="hero-links">
             <li><a href="https://github.com/AndreiCiubara"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/andreivasileciubara"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"/></svg>LinkedIn</a></li>
             <li><a href="mailto:andreiciubara1@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Email</a></li>
-            <li><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Milan, Italy<time class="clock" data-zone="Europe/Rome"></time></span></li>
           </ul>
         </div>
 
@@ -97,8 +89,14 @@
               </picture>
             </noscript>
           </div>
-          <figcaption><span class="portrait-caption">The author, drawn with mathematical symbols.</span></figcaption>
         </figure>
+
+        <div class="shapes" role="group" aria-label="What the symbols draw">
+          <button type="button" data-shape="face" aria-pressed="true"><b>Portrait</b><span>14,000 symbols</span></button>
+          <button type="button" data-shape="math" aria-pressed="false"><b>Mathematics</b><span>Hopf fibration</span></button>
+          <button type="button" data-shape="cs" aria-pressed="false"><b>Computer science</b><span>Hilbert curve</span></button>
+          <button type="button" data-shape="ai" aria-pressed="false"><b>AI</b><span>Gradient descent</span></button>
+        </div>
       </div>
     </section>
 
@@ -109,11 +107,11 @@
         <div class="about-grid">
           <div class="prose">
             <p class="lead">I have a strong interest in Mathematics and problem solving, and I dedicate much of my free time to Research and independent projects.</p>
-            <p>I'm aware that I still have a great deal to learn, but I'm intellectually curious and motivated by challenging problems that demand sustained effort.</p>
-            <p>Outside of my academic work, I'm passionate about Chess and Artificial Intelligence.</p>
+            <p>I’m aware that I still have a great deal to learn, but I’m intellectually curious and motivated by challenging problems that demand sustained effort.</p>
+            <p>Outside of my academic work, I’m passionate about Chess and Artificial Intelligence.</p>
           </div>
           <figure class="fig fig-mate" data-figure="mate">
-            <figcaption>A mate in two is a theorem: <math><mo>∃</mo><mspace width=".15em"/><mtext>move</mtext><mspace width=".3em"/><mo>∀</mo><mspace width=".15em"/><mtext>reply</mtext><mspace width=".3em"/><mo>∃</mo><mspace width=".15em"/><mtext>mate</mtext></math>. The tree is the search, one ray per first move. Paul Morphy composed the problem as a boy; White moves first. <span class="hint">Point at a ray to see how that move fails.</span></figcaption>
+            <figcaption>A mate in two is a theorem: <math><mo>∃</mo><mspace width=".15em"/><mtext>move</mtext><mspace width=".3em"/><mo>∀</mo><mspace width=".15em"/><mtext>reply</mtext><mspace width=".3em"/><mo>∃</mo><mspace width=".15em"/><mtext>mate</mtext></math>. Each ray is a first move. Paul Morphy composed the problem as a boy; White moves first. <span class="hint">Point at a ray to see how that move fails.</span></figcaption>
           </figure>
         </div>
       </div>
@@ -123,59 +121,46 @@
     <section id="education">
       <div class="container">
         <header class="section-head"><h2>Education</h2></header>
-
         <article class="entry">
-          <div class="emblem" aria-hidden="true"><span class="bb">𝔹</span></div>
-          <div class="entry-body">
-            <h3>Bocconi University</h3>
-            <p class="entry-role">Bachelor of Science in Economics, Management and Computer Science</p>
-            <p class="entry-meta"><span>Milan, Italy</span><span data-span="2026-09/2029-07">Sep 2026 – 2029 (expected)</span></p>
-            <ul>
-              <li>Recipient of the Erdit Hoxha Scholarship (named for a Goldman Sachs Partner): full tuition for all three years, plus access to private events and opportunities.
-                <span class="years" aria-hidden="true"><i>2026–27</i><i>2027–28</i><i>2028–29</i></span></li>
-              <li>Relevant coursework: Mathematics, Statistics, Computer Programming, Machine Learning, Economics.</li>
-            </ul>
+          <header class="line"><h3>Bocconi University, <span class="place">Milan</span></h3><span class="when">Sep 2026 – 2029 (expected)</span></header>
+          <svg class="logo-of bocconi" style="--w:104;--h:104" role="img" aria-label="Bocconi University logo"><use href="assets/icons.svg#bocconi"/></svg>
+          <div class="entry-text">
+            <p class="role">Bachelor of Science in Economics, Management and Computer Science</p>
+            <p>Recipient of the Erdit Hoxha Scholarship (named for a Goldman Sachs Partner): full tuition for all three years, plus access to private events and opportunities.</p>
+            <p>Relevant coursework: Mathematics, Statistics, Computer Programming, Machine Learning, Economics.</p>
           </div>
           <figure class="fig" data-figure="degree">
-            <figcaption>One degree, three sets: the course sits in <math><mi>E</mi><mo>∩</mo><mi>M</mi><mo>∩</mo><mi mathvariant="normal">CS</mi></math>.</figcaption>
+            <figcaption>The degree is what the three subjects share: <math><mi>E</mi><mo>∩</mo><mi>M</mi><mo>∩</mo><mi mathvariant="normal">CS</mi></math>.</figcaption>
           </figure>
         </article>
 
         <div class="courses">
           <figure class="fig course" data-figure="epicycles">
-            <figcaption><b>Mathematics</b> A sum of rotating circles can draw any closed curve.
-              <math display="block"><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder><msub><mi>c</mi><mi>n</mi></msub><msup><mi>e</mi><mrow><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msup></math></figcaption>
+            <figcaption><b>Mathematics</b> <span>A sum of rotating circles can draw any closed curve.</span> <math display="block"><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder><msub><mi>c</mi><mi>n</mi></msub><msup><mi>e</mi><mrow><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msup></math></figcaption>
           </figure>
           <figure class="fig course" data-figure="clt">
-            <figcaption><b>Statistics</b> Many small coin tosses add up to a bell curve.
-              <math display="block"><mfrac><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>−</mo><mi>n</mi><mi>μ</mi></mrow><mrow><mi>σ</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo>→</mo><mi mathvariant="normal">𝒩</mi><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math></figcaption>
+            <figcaption><b>Statistics</b> <span>Many small coin tosses add up to a bell curve.</span> <math display="block"><mfrac><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>−</mo><mi>n</mi><mi>μ</mi></mrow><mrow><mi>σ</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mo>→</mo><mi mathvariant="normal">𝒩</mi><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math></figcaption>
           </figure>
           <figure class="fig course" data-figure="sorting">
-            <figcaption><b>Computer Programming</b> Sorting, with one line per number and time running to the right.
-              <math display="block"><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mrow><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></math></figcaption>
+            <figcaption><b>Computer Programming</b> <span>Merge sort, one line per number. Time runs to the right.</span> <math display="block"><mi>T</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mrow><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mo>+</mo><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></math></figcaption>
           </figure>
           <figure class="fig course" data-figure="network">
-            <figcaption><b>Machine Learning</b> A small neural network, training on this page. <span class="hint">Click to add a point.</span>
-              <math display="block"><mi>θ</mi><mo>←</mo><mi>θ</mi><mo>−</mo><mi>η</mi><mo>∇</mo><mi>ℒ</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></math></figcaption>
+            <figcaption><b>Machine Learning</b> <span>A small neural network trains on this page. <span class="hint">Click to add a point.</span></span> <math display="block"><mi>θ</mi><mo>←</mo><mi>θ</mi><mo>−</mo><mi>η</mi><mo>∇</mo><mi>ℒ</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></math></figcaption>
           </figure>
           <figure class="fig course" data-figure="market">
-            <figcaption><b>Economics</b> Demand shifts, and the price spirals to a new equilibrium.
-              <math display="block"><mi>D</mi><mo stretchy="false">(</mo><msup><mi>p</mi><mo>∗</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><msup><mi>p</mi><mo>∗</mo></msup><mo stretchy="false">)</mo></math></figcaption>
+            <figcaption><b>Economics</b> <span>Demand shifts, and the price spirals to a new equilibrium.</span> <math display="block"><mi>D</mi><mo stretchy="false">(</mo><msup><mi>p</mi><mo>∗</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><msup><mi>p</mi><mo>∗</mo></msup><mo stretchy="false">)</mo></math></figcaption>
           </figure>
         </div>
 
         <article class="entry">
-          <div class="emblem" aria-hidden="true"><span class="bb it">𝜑</span></div>
-          <div class="entry-body">
-            <h3>IIS Luca Pacioli</h3>
-            <p class="entry-role">High School Diploma, Business Economics &amp; Computer Science</p>
-            <p class="entry-meta"><span>Crema, Italy</span><span data-span="2021-09/2026-06">Sep 2021 – Jun 2026</span></p>
-            <ul>
-              <li>Won the regional “Dote Merito” prize and a three-year merit scholarship from Intraprendere Consulting.</li>
-            </ul>
+          <header class="line"><h3>IIS Luca Pacioli, <span class="place">Crema</span></h3><span class="when">Sep 2021 – Jun 2026</span></header>
+          <img class="logo-of" style="--w:128;--h:110" src="assets/logos/pacioli.webp" width="432" height="371" alt="IIS Luca Pacioli logo">
+          <div class="entry-text">
+            <p class="role">High School Diploma in Business Economics and Computer Science</p>
+            <p>Won the regional “Dote Merito” prize and a three-year merit scholarship from Intraprendere Consulting.</p>
           </div>
           <figure class="fig" data-figure="pacioli">
-            <figcaption>The school is named after the mathematician Luca Pacioli. Leonardo da Vinci drew this solid for his book <i>De divina proportione</i> (1509). <span class="hint">Drag to turn it.</span></figcaption>
+            <figcaption>The school takes its name from the mathematician Luca Pacioli. Leonardo da Vinci drew this solid for his book “De divina proportione” (1509). <span class="hint">Drag to turn it.</span></figcaption>
           </figure>
         </article>
       </div>
@@ -185,58 +170,48 @@
     <section id="experience">
       <div class="container">
         <header class="section-head"><h2>Experience</h2></header>
-
         <article class="entry">
-          <div class="emblem"><svg role="img" aria-label="Spods logo"><use href="assets/icons.svg#spods"/></svg></div>
-          <div class="entry-body">
-            <h3>Spods <span class="entry-note">· AI for Talent Acquisition Startup</span></h3>
-            <p class="entry-role">Incoming Data &amp; AI Intern</p>
-            <p class="entry-meta"><span>Milan, Italy</span></p>
+          <header class="line"><h3>Spods, <span class="place">Milan</span></h3><span class="when">Incoming</span></header>
+          <svg class="logo-of spods" style="--w:96;--h:102" role="img" aria-label="Spods logo"><use href="assets/icons.svg#spods"/></svg>
+          <div class="entry-text">
+            <p class="role">Data &amp; AI Intern</p>
+            <p>A startup that builds AI for talent acquisition.</p>
           </div>
           <figure class="fig" data-figure="matching">
-            <figcaption>Hiring as stable matching (Gale and Shapley, 1962): candidates apply in order of preference, and in the end no pair would rather leave.</figcaption>
+            <figcaption>Hiring as stable matching (Gale and Shapley, 1962). Candidates apply in order of preference, and in the end no pair would rather leave.</figcaption>
           </figure>
         </article>
 
         <article class="entry">
-          <div class="emblem"><svg role="img" aria-label="Tech Europe Foundation logo"><use href="assets/icons.svg#tef"/></svg></div>
-          <div class="entry-body">
-            <h3>Tech Europe Foundation <span class="entry-note">· TEF Ignition</span></h3>
-            <p class="entry-role">Fellow</p>
-            <p class="entry-meta"><span>Milan, Italy</span><span data-span="2026-10/">Oct 2026 – Present</span></p>
-            <ul>
-              <li>Selected for a 7-week Bocconi × PoliMi startup program mentored by experienced entrepreneurs.</li>
-            </ul>
+          <header class="line"><h3>Tech Europe Foundation, <span class="place">Milan</span></h3><span class="when">Oct 2026 – present</span></header>
+          <svg class="logo-of tef" style="--w:120;--h:102" role="img" aria-label="Tech Europe Foundation logo"><use href="assets/icons.svg#tef"/></svg>
+          <div class="entry-text">
+            <p class="role">Fellow, TEF Ignition</p>
+            <p>Selected for a 7-week Bocconi × PoliMi startup program mentored by experienced entrepreneurs.</p>
           </div>
-          <figure class="fig" data-figure="branching">
-            <figcaption>Seven weeks as a branching process: ideas split, most of them stop, one goes on.</figcaption>
+          <figure class="fig" data-figure="ignition">
+            <figcaption>One domino for each week of the program. A domino can topple another about 1.5 times its size. <span class="hint">Click one to push it.</span></figcaption>
           </figure>
         </article>
 
         <article class="entry">
-          <div class="emblem" aria-hidden="true"><span class="bb">ℤ</span></div>
-          <div class="entry-body">
-            <h3>Fondazione Pietro Zoncada</h3>
-            <p class="entry-role">Summer Intern</p>
-            <p class="entry-meta"><span>Lodi, Italy</span><span data-span="2025-05/2025-06">May 2025 – Jun 2025</span></p>
-            <ul>
-              <li>Reconciled complex financial and health data and automated reporting with dynamic Excel models, reducing data processing and reconciliation time by 20%.</li>
-            </ul>
+          <header class="line"><h3>Fondazione Pietro Zoncada, <span class="place">Lodi</span></h3><span class="when">May 2025 – Jun 2025</span></header>
+          <span class="no-logo"></span>
+          <div class="entry-text">
+            <p class="role">Summer Intern</p>
+            <p>Reconciled complex financial and health data and automated reporting with dynamic Excel models, reducing data processing and reconciliation time by 20%.</p>
           </div>
-          <figure class="fig" data-figure="reconcile">
-            <figcaption>Reconciliation: two ledgers are matched row by row, and what does not agree is found. The bar shows the time it took before and after.</figcaption>
+          <figure class="fig" data-figure="warp">
+            <figcaption>Two records of the same weeks, kept on different clocks. Dynamic time warping finds which entry belongs to which. <span class="hint">Drag either record to disturb it.</span></figcaption>
           </figure>
         </article>
 
         <article class="entry">
-          <div class="emblem" aria-hidden="true"><span class="bb">Δ</span></div>
-          <div class="entry-body">
-            <h3>Private Tutoring <span class="entry-note">· Mathematics &amp; Computer Science</span></h3>
-            <p class="entry-role">Tutor</p>
-            <p class="entry-meta"><span>Crema, Italy</span><span data-span="2024-09/">Sep 2024 – Present</span></p>
-            <ul>
-              <li>Mentored students in mathematics and computer science, improving their test grades by an average of 2 out of 10 points.</li>
-            </ul>
+          <header class="line"><h3>Private tutoring, <span class="place">Crema</span></h3><span class="when">Sep 2024 – present</span></header>
+          <span class="no-logo"></span>
+          <div class="entry-text">
+            <p class="role">Tutor of Mathematics and Computer Science</p>
+            <p>Mentored students in mathematics and computer science, improving their test grades by an average of 2 out of 10 points.</p>
           </div>
           <figure class="fig" data-figure="square">
             <figcaption>Completing the square, as al-Khwarizmi drew it twelve centuries ago. Below, the average gain: two points out of ten.</figcaption>
@@ -249,267 +224,203 @@
     <section id="projects">
       <div class="container">
         <header class="section-head"><h2>Projects</h2></header>
-        <div class="plates">
+        <article class="project" id="porism">
+          <header class="line"><h3><a href="https://github.com/AndreiCiubara/porism">porism<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3><div class="when"><ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#c"/></svg>C</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pytorch"/></svg>PyTorch</li></ul></div></header>
+          <p>A theorem prover for olympiad geometry that grew out of a BAINSA talk on AlphaGeometry, Google DeepMind’s system. It treats a figure as four systems of linear equations and proves all 30 problems of AlphaGeometry’s IMO benchmark in three seconds on one CPU core, without a neural network. On 409 harder problems that it was not developed on, it proves 385; the best published result I know of is 293. A second program verifies every proof, and a small language model is there for comparison.</p>
+          <figure class="plate plate-figure" data-project="porism" aria-label="The theorem prover, running in this page on the 30 olympiad problems of AlphaGeometry's benchmark: the figure, the proof step by step and the graph of its deductions">
+            <noscript><picture><source srcset="assets/projects/porism-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/porism-light.svg" width="1040" height="743" alt="An animated proof of Problem 6 of the 2011 International Mathematical Olympiad"></picture></noscript>
+          </figure>
+        </article>
 
-          <article class="plate" id="porism">
-            <figure class="plate-figure" data-project="porism" aria-label="The theorem prover, running in this page on the 30 olympiad problems of AlphaGeometry's benchmark: the figure, the proof step by step and the graph of its deductions">
-              <noscript><picture><source srcset="assets/projects/porism-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/porism-light.svg" width="1040" height="743" alt="An animated proof of Problem 6 of the 2011 International Mathematical Olympiad"></picture></noscript>
-            </figure>
-            <div class="plate-text">
-              <div>
-                <h3><a href="https://github.com/AndreiCiubara/porism">porism<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3>
-                <ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#c"/></svg>C</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pytorch"/></svg>PyTorch</li></ul>
-              </div>
-              <p>A theorem prover for olympiad geometry that grew out of a BAINSA talk on AlphaGeometry, Google DeepMind’s system. It treats a figure as four systems of linear equations and proves all 30 problems of AlphaGeometry’s IMO benchmark in three seconds on one CPU core, without a neural network. On 409 harder problems that it was not developed on, it proves 385; the best published result I know of is 293. A second program verifies every proof, and a small language model is there for comparison.</p>
-            </div>
-          </article>
+        <article class="project" id="portfolio-lab">
+          <header class="line"><h3><a href="https://github.com/AndreiCiubara/portfolio-lab">portfolio-lab<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3><div class="when"><ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#numpy"/></svg>NumPy</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#convex"/></svg>cvxpy</li></ul></div></header>
+          <p>Markowitz, Ledoit–Wolf shrinkage, Black–Litterman and risk parity, implemented from first principles and evaluated out of sample on 58 years of US industry returns, net of trading costs and with significance tests.</p>
+          <figure class="plate plate-figure" data-project="portfolio" aria-label="Five portfolio strategies out of sample from 1959 to 2017: growth of one dollar, weights, correlations and the efficient frontier, moving together through time">
+            <noscript><picture><source srcset="assets/projects/portfolio-lab-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/portfolio-lab-light.svg" width="1040" height="532" alt="Growth of one dollar for five portfolio strategies and the market, out of sample from 1959 to 2017, beside the efficient frontier of twelve US industries"></picture></noscript>
+          </figure>
+        </article>
 
-          <article class="plate" id="portfolio-lab">
-            <figure class="plate-figure" data-project="portfolio" aria-label="Five portfolio strategies out of sample from 1959 to 2017: growth of one dollar, weights, correlations and the efficient frontier, moving together through time">
-              <noscript><picture><source srcset="assets/projects/portfolio-lab-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/portfolio-lab-light.svg" width="1040" height="532" alt="Growth of one dollar for five portfolio strategies and the market, out of sample from 1959 to 2017, beside the efficient frontier of twelve US industries"></picture></noscript>
-            </figure>
-            <div class="plate-text">
-              <div>
-                <h3><a href="https://github.com/AndreiCiubara/portfolio-lab">portfolio-lab<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3>
-                <ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#numpy"/></svg>NumPy</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#convex"/></svg>cvxpy</li></ul>
-              </div>
-              <p>Markowitz, Ledoit–Wolf shrinkage, Black–Litterman and risk parity, implemented from first principles and evaluated out of sample on 58 years of US industry returns, net of trading costs and with significance tests.</p>
-            </div>
-          </article>
+        <article class="project" id="vol-lab">
+          <header class="line"><h3><a href="https://github.com/AndreiCiubara/vol-lab">vol-lab<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3><div class="when"><ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#numpy"/></svg>NumPy</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#scipy"/></svg>SciPy</li></ul></div></header>
+          <p>GARCH, GJR-GARCH and HAR volatility models written from scratch and checked against the arch package, then compared out of sample on 15 years of the S&amp;P 500 with QLIKE, Diebold–Mariano, the model confidence set and VaR backtests.</p>
+          <figure class="plate plate-figure" data-project="vol" aria-label="Forecasts of the S&amp;P 500's daily return drawn as a landscape, one ridge per month from 2004 to 2018, with the realised returns and the breaches of the 1% value-at-risk, beside seven models ranked by forecast loss">
+            <noscript><picture><source srcset="assets/projects/vol-lab-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/vol-lab-light.svg" width="1040" height="532" alt="S&amp;P 500 volatility forecast one day ahead and the 1% value-at-risk with its breaches, 2004 to 2018, beside seven models ranked by forecast loss"></picture></noscript>
+          </figure>
+        </article>
 
-          <article class="plate" id="vol-lab">
-            <figure class="plate-figure" data-project="vol" aria-label="Forecasts of the S&amp;P 500's daily return drawn as a landscape, one ridge per month from 2004 to 2018, with the realised returns and the breaches of the 1% value-at-risk, beside seven models ranked by forecast loss">
-              <noscript><picture><source srcset="assets/projects/vol-lab-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/vol-lab-light.svg" width="1040" height="532" alt="S&amp;P 500 volatility forecast one day ahead and the 1% value-at-risk with its breaches, 2004 to 2018, beside seven models ranked by forecast loss"></picture></noscript>
-            </figure>
-            <div class="plate-text">
-              <div>
-                <h3><a href="https://github.com/AndreiCiubara/vol-lab">vol-lab<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3>
-                <ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#numpy"/></svg>NumPy</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#scipy"/></svg>SciPy</li></ul>
-              </div>
-              <p>GARCH, GJR-GARCH and HAR volatility models written from scratch and checked against the arch package, then compared out of sample on 15 years of the S&amp;P 500 with QLIKE, Diebold–Mariano, the model confidence set and VaR backtests.</p>
-            </div>
-          </article>
+        <article class="project" id="mach">
+          <header class="line"><h3><a href="https://github.com/AndreiCiubara/MACH-P4radigm">MACH, p4radigm<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3><div class="when"><ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#agent"/></svg>LLM agents</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#docker"/></svg>Docker</li></ul></div></header>
+          <p>Five autonomous AI agents running a simulated health authority, built in 19 hours at the Milano Agentic City Hackathon under live rule changes, outages, prompt injections and impostor agents. Repository owner, release lead and author of the hospital agent.</p>
+          <figure class="plate plate-figure" data-project="mach" aria-label="The five agents, the citizens and the shared ledger exchanging messages along a care journey, and the 19-hour race: commits, releases and the hours the difficulty went up">
+            <noscript><picture><source srcset="assets/projects/mach-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/mach-light.svg" width="1040" height="604" alt="The five agents, the citizens and the shared Ledger exchanging messages along a care journey, and the 19-hour race: commits, releases and the hours the difficulty went up"></picture></noscript>
+          </figure>
+        </article>
 
-          <article class="plate" id="mach">
-            <figure class="plate-figure" data-project="mach" aria-label="The five agents, the citizens and the shared ledger exchanging messages along a care journey, and the 19-hour race: commits, releases and the hours the difficulty went up">
-              <noscript><picture><source srcset="assets/projects/mach-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/mach-light.svg" width="1040" height="604" alt="The five agents, the citizens and the shared Ledger exchanging messages along a care journey, and the 19-hour race: commits, releases and the hours the difficulty went up"></picture></noscript>
-            </figure>
-            <div class="plate-text">
-              <div>
-                <h3><a href="https://github.com/AndreiCiubara/MACH-P4radigm">MACH · p4radigm<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3>
-                <ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#agent"/></svg>LLM agents</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#docker"/></svg>Docker</li></ul>
-              </div>
-              <p>Five autonomous AI agents running a simulated health authority, built in 19 hours at the Milano Agentic City Hackathon under live rule changes, outages, prompt injections and impostor agents. Repository owner, release lead and author of the hospital agent.</p>
-            </div>
-          </article>
+        <article class="project" id="network-brain">
+          <header class="line"><h3><a href="https://github.com/AndreiCiubara/Network_Brain">Network Brain<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3><div class="when"><ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#typescript"/></svg>TypeScript</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#nextjs"/></svg>Next.js</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sqlite"/></svg>SQLite</li></ul></div></header>
+          <p>Local-first relationship intelligence on a typed-array graph engine: Brandes betweenness, Louvain communities and Hopcroft–Tarjan bridges, with community detection 258 times faster than the first version.</p>
+          <figure class="plate plate-figure" data-project="brain" aria-label="A relationship graph in three dimensions, analysed in this page: shortest paths, communities, betweenness and bridges">
+            <noscript><picture><source srcset="assets/projects/network-brain-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/network-brain-light.svg" width="1040" height="620" alt="A relationship graph coloured by community, with brokers sized by betweenness centrality, articulation points pulsing and bridges dashed"></picture></noscript>
+          </figure>
+        </article>
 
-          <article class="plate" id="network-brain">
-            <figure class="plate-figure" data-project="brain" aria-label="A relationship graph in three dimensions, analysed in this page: shortest paths, communities, betweenness and bridges">
-              <noscript><picture><source srcset="assets/projects/network-brain-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/network-brain-light.svg" width="1040" height="620" alt="A relationship graph coloured by community, with brokers sized by betweenness centrality, articulation points pulsing and bridges dashed"></picture></noscript>
-            </figure>
-            <div class="plate-text">
-              <div>
-                <h3><a href="https://github.com/AndreiCiubara/Network_Brain">Network Brain<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3>
-                <ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#typescript"/></svg>TypeScript</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#nextjs"/></svg>Next.js</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sqlite"/></svg>SQLite</li></ul>
-              </div>
-              <p>Local-first relationship intelligence on a typed-array graph engine: Brandes betweenness, Louvain communities and Hopcroft–Tarjan bridges, with community detection 258 times faster than the first version.</p>
-            </div>
-          </article>
-
-          <article class="plate" id="astraia">
-            <figure class="plate-figure" data-project="astraia" aria-label="Answers from a five-step wizard flowing into the ESRS disclosure requirements they support and on into the sections of the generated report">
-              <noscript><picture><source srcset="assets/projects/astraia-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/astraia-light.svg" width="1040" height="658" alt="Answers from a five-step wizard flowing into the ESRS disclosure requirements they support and on into the sections of the generated report"></picture></noscript>
-            </figure>
-            <div class="plate-text">
-              <div>
-                <h3><a href="https://github.com/AndreiCiubara/astraia-demo">Astraia<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3>
-                <ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flask"/></svg>Flask</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sqlite"/></svg>SQLite</li></ul>
-              </div>
-              <p>Guided CSRD sustainability reporting for small and mid-sized companies: five steps map 23 answers to 13 ESRS disclosure requirements and produce a report with GHG metrics, an ESRS content index and a JSON export. The wizard is defined as data, so a new disclosure is one new field, with no new route or template.</p>
-            </div>
-          </article>
-
-        </div>
+        <article class="project" id="astraia">
+          <header class="line"><h3><a href="https://github.com/AndreiCiubara/astraia-demo">Astraia<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#out"/></svg></a></h3><div class="when"><ul class="stack"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flask"/></svg>Flask</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sqlite"/></svg>SQLite</li></ul></div></header>
+          <p>Guided CSRD sustainability reporting for small and mid-sized companies: five steps map 23 answers to 13 ESRS disclosure requirements and produce a report with GHG metrics, an ESRS content index and a JSON export. The wizard is defined as data, so a new disclosure is one new field, with no new route or template.</p>
+          <figure class="plate plate-figure" data-project="astraia" aria-label="Answers from a five-step wizard flowing into the ESRS disclosure requirements they support and on into the sections of the generated report">
+            <noscript><picture><source srcset="assets/projects/astraia-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/projects/astraia-light.svg" width="1040" height="658" alt="Answers from a five-step wizard flowing into the ESRS disclosure requirements they support and on into the sections of the generated report"></picture></noscript>
+          </figure>
+        </article>
       </div>
     </section>
 
     <!-- ================= ASSOCIATIONS ================= -->
     <section id="associations">
       <div class="container">
-        <header class="section-head"><h2>Research &amp; associations</h2></header>
-        <div class="panels">
+        <header class="section-head"><h2>Research and associations</h2></header>
+        <article class="entry flip">
+          <header class="line"><h3>BAINSA, <span class="place">Milan</span></h3><span class="when">Oct 2026 – present</span></header>
+          <svg class="logo-of bainsa" style="--w:104;--h:105" role="img" aria-label="BAINSA logo"><use href="assets/icons.svg#bainsa"/></svg>
+          <div class="entry-text">
+            <p class="role">Member of the Analysis Division</p>
+            <p>Italy’s largest student-led AI research lab, with a 7% acceptance rate.</p>
+            <p>Presented Google DeepMind’s AlphaGeometry at the “AI for Scientific Discovery” talk, covering its neuro-symbolic proof search and synthetic-data training.</p>
+          </div>
+          <figure class="fig" data-figure="neurosymbolic">
+            <figcaption>The loop of AlphaGeometry: the engine deduces until it is stuck, the language model adds a point, and the engine goes on.</figcaption>
+          </figure>
+        </article>
 
-          <article class="panel">
-            <figure class="fig" data-figure="neurosymbolic">
-              <figcaption>The loop of AlphaGeometry: the engine deduces until it is stuck, the language model adds a point, and the engine goes on.</figcaption>
-            </figure>
-            <div class="panel-head">
-              <div class="emblem"><svg role="img" aria-label="BAINSA logo"><use href="assets/icons.svg#bainsa"/></svg></div>
-              <div>
-                <h3>BAINSA <span class="entry-note">· Italy’s largest student-led AI research lab (7% acceptance rate)</span></h3>
-                <p class="entry-role">Member, Analysis Division</p>
-                <p class="entry-meta"><span>Milan, Italy</span><span data-span="2026-10/">Oct 2026 – Present</span></p>
-              </div>
-            </div>
-            <ul>
-              <li>Presented Google DeepMind’s AlphaGeometry at the “AI for Scientific Discovery” talk, covering its neuro-symbolic proof search and synthetic-data training.</li>
-            </ul>
-          </article>
+        <article class="entry flip">
+          <header class="line"><h3>Bocconi Students for Quantitative Finance, <span class="place">Milan</span></h3><span class="when">Jun 2026 – present</span></header>
+          <svg class="logo-of bsqf" style="--w:70;--h:110" role="img" aria-label="BSQF logo"><use href="assets/icons.svg#bsqf"/></svg>
+          <div class="entry-text">
+            <p class="role">Student Researcher since October 2026, Quantitative Developer from June to October 2026</p>
+            <p>Built a Portfolio Optimizer in Python using Markowitz mean–variance and Black–Litterman models.</p>
+          </div>
+          <figure class="fig" data-figure="views">
+            <figcaption>Black–Litterman: the market’s prior and one view of your own combine into a posterior. <span class="hint">Drag the view.</span></figcaption>
+          </figure>
+        </article>
 
-          <article class="panel">
-            <figure class="fig" data-figure="views">
-              <figcaption>Black–Litterman: the market’s prior and one view of your own combine into a posterior. <span class="hint">Drag the view.</span></figcaption>
-            </figure>
-            <div class="panel-head">
-              <div class="emblem"><svg role="img" aria-label="BSQF logo"><use href="assets/icons.svg#bsqf"/></svg></div>
-              <div>
-                <h3>Bocconi Students for Quantitative Finance <span class="entry-note">· BSQF</span></h3>
-                <p class="entry-role">Student Researcher</p>
-                <p class="entry-meta"><span>Milan, Italy</span><span data-span="2026-10/">Oct 2026 – Present</span></p>
-                <p class="entry-role">Quantitative Developer</p>
-                <p class="entry-meta"><span data-span="2026-06/2026-10">Jun 2026 – Oct 2026</span></p>
-              </div>
-            </div>
-            <ul>
-              <li>Built a Portfolio Optimizer in Python using Markowitz mean–variance and Black–Litterman models.</li>
-            </ul>
-          </article>
+        <article class="entry flip">
+          <header class="line"><h3>Bocconi Students for Machine Learning, <span class="place">Milan</span></h3><span class="when">Oct 2026 – present</span></header>
+          <svg class="logo-of bsml" style="--w:106;--h:108" role="img" aria-label="BSML logo"><use href="assets/icons.svg#bsml"/></svg>
+          <div class="entry-text">
+            <p class="role">Member</p>
+            <p>Developing ML models to classify the pathogenicity of genetic variants in rare diseases, distinguishing disease-causing mutations from benign ones.</p>
+          </div>
+          <figure class="fig" data-figure="variants">
+            <figcaption>One letter of the double helix changes, and the classifier asks whether it matters. The scores here are only an illustration.</figcaption>
+          </figure>
+        </article>
 
-          <article class="panel">
-            <figure class="fig" data-figure="variants">
-              <figcaption>One letter of the double helix changes; the classifier asks whether it matters. The scores here are only an illustration.</figcaption>
-            </figure>
-            <div class="panel-head">
-              <div class="emblem"><svg role="img" aria-label="BSML logo"><use href="assets/icons.svg#bsml"/></svg></div>
-              <div>
-                <h3>Bocconi Students for Machine Learning <span class="entry-note">· BSML</span></h3>
-                <p class="entry-role">Member</p>
-                <p class="entry-meta"><span>Milan, Italy</span><span data-span="2026-10/">Oct 2026 – Present</span></p>
-              </div>
-            </div>
-            <ul>
-              <li>Developing ML models to classify the pathogenicity of genetic variants in rare diseases, distinguishing disease-causing mutations from benign ones.</li>
-            </ul>
-          </article>
+        <article class="entry flip">
+          <header class="line"><h3>Operations Research Lab</h3><span class="when">Apr 2026</span></header>
+          <span class="logo-of unimi" style="--w:128;--h:128" role="img" aria-label="Seal of the University of Milan"></span>
+          <div class="entry-text">
+            <p class="role">Student Researcher in Mathematical Modelling and Optimization</p>
+            <p>Built optimization models with Prof. Righini (University of Milan), coding linear and combinatorial algorithms in GUSEK.</p>
+          </div>
+          <figure class="fig" data-figure="simplex">
+            <figcaption>The simplex method walks along the edges of a polytope, always uphill, to the best corner.</figcaption>
+          </figure>
+        </article>
 
-          <article class="panel">
-            <figure class="fig" data-figure="simplex">
-              <figcaption>The simplex method walks along the edges of a polytope, always uphill, to the best corner.</figcaption>
-            </figure>
-            <div class="panel-head">
-              <div class="emblem" aria-hidden="true"><span class="bb op">max</span></div>
-              <div>
-                <h3>Operations Research Lab <span class="entry-note">· Mathematical Modelling &amp; Optimization</span></h3>
-                <p class="entry-role">Student Researcher</p>
-                <p class="entry-meta"><span data-span="2026-04/2026-04">Apr 2026</span></p>
-              </div>
-            </div>
-            <ul>
-              <li>Built optimization models with Prof. Righini (University of Milan), coding linear and combinatorial algorithms in GUSEK.</li>
-            </ul>
-          </article>
+        <article class="entry flip">
+          <header class="line"><h3>Resolvo</h3><span class="when">Nov 2025 – Feb 2026</span></header>
+          <span class="no-logo"></span>
+          <div class="entry-text">
+            <p class="role">Team Captain, StartLab Competition</p>
+            <p>Ranked 1st out of 50+ teams. Led a team of four to develop the business plan and technical architecture of Resolvo, a platform that connects companies with freelancers who solve their technical problems.</p>
+          </div>
+          <figure class="fig" data-figure="ranking">
+            <figcaption>First out of more than fifty teams. The picture is a photograph of the prize-giving, redrawn as dots.</figcaption>
+          </figure>
+        </article>
 
-          <article class="panel">
-            <figure class="fig" data-figure="ranking">
-              <figcaption>First out of more than fifty teams. The picture is a photograph of the prize-giving, redrawn as dots.</figcaption>
-            </figure>
-            <div class="panel-head">
-              <div class="emblem" aria-hidden="true"><span class="bb">ℝ</span></div>
-              <div>
-                <h3>Resolvo <span class="entry-note">· StartLab Competition</span></h3>
-                <p class="entry-role">Team Captain</p>
-                <p class="entry-meta"><span data-span="2025-11/2026-02">Nov 2025 – Feb 2026</span></p>
-              </div>
-            </div>
-            <ul>
-              <li>Ranked 1st out of 50+ teams; led a team of four to develop the business plan and technical architecture of Resolvo, a platform that connects companies with freelancers who solve their technical problems.</li>
-            </ul>
-          </article>
-
-          <article class="panel">
-            <figure class="fig" data-figure="life">
-              <figcaption>Conway’s Game of Life. The gun at the top fires gliders, the hackers’ emblem. <span class="hint">Draw to add cells.</span></figcaption>
-            </figure>
-            <div class="panel-head">
-              <div class="emblem"><svg role="img" aria-label="TheHackLab logo"><use href="assets/icons.svg#hacklab"/></svg></div>
-              <div>
-                <h3>TheHackLab</h3>
-                <p class="entry-role">Member</p>
-                <p class="entry-meta"><span>Milan, Italy</span><span data-span="2026-10/">Oct 2026 – Present</span></p>
-              </div>
-            </div>
-          </article>
-
-        </div>
+        <article class="entry flip">
+          <header class="line"><h3>TheHackLab, <span class="place">Milan</span></h3><span class="when">Oct 2026 – present</span></header>
+          <svg class="logo-of hacklab" style="--w:84;--h:110" role="img" aria-label="TheHackLab logo"><use href="assets/icons.svg#hacklab"/></svg>
+          <div class="entry-text">
+            <p class="role">Member</p>
+          </div>
+          <figure class="fig" data-figure="life">
+            <figcaption>Conway’s Game of Life. The gun at the top fires gliders, the hackers’ emblem. <span class="hint">Draw to add cells.</span></figcaption>
+          </figure>
+        </article>
       </div>
     </section>
 
     <!-- ================= SKILLS ================= -->
     <section id="skills">
       <div class="container">
-        <header class="section-head"><h2>Skills &amp; interests</h2></header>
-
+        <header class="section-head"><h2>Skills</h2></header>
         <div class="languages">
-          <h3>Programming</h3>
           <div class="lang-tabs" role="tablist" aria-label="Programming languages">
-            <button role="tab" aria-selected="true" data-lang="python"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</button>
-            <button role="tab" aria-selected="false" data-lang="c"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#c"/></svg>C</button>
-            <button role="tab" aria-selected="false" data-lang="typescript"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#typescript"/></svg>TypeScript</button>
-            <button role="tab" aria-selected="false" data-lang="javascript"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#javascript"/></svg>JavaScript</button>
-            <button role="tab" aria-selected="false" data-lang="sql"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sql"/></svg>SQL</button>
-            <button role="tab" aria-selected="false" data-lang="php"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#php"/></svg>PHP</button>
-            <button role="tab" aria-selected="false" data-lang="html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#html"/></svg>HTML/CSS</button>
+            <button type="button" role="tab" aria-selected="true" data-lang="python"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#python"/></svg>Python</button>
+            <button type="button" role="tab" aria-selected="false" data-lang="c"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#c"/></svg>C</button>
+            <button type="button" role="tab" aria-selected="false" data-lang="typescript"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#typescript"/></svg>TypeScript</button>
+            <button type="button" role="tab" aria-selected="false" data-lang="javascript"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#javascript"/></svg>JavaScript</button>
+            <button type="button" role="tab" aria-selected="false" data-lang="sql"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sql"/></svg>SQL</button>
+            <button type="button" role="tab" aria-selected="false" data-lang="php"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#php"/></svg>PHP</button>
+            <button type="button" role="tab" aria-selected="false" data-lang="html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#html"/></svg>HTML/CSS</button>
           </div>
           <figure class="fig fig-gcd" data-figure="gcd">
             <pre class="code" role="tabpanel" aria-label="Euclid's algorithm in the chosen language" tabindex="0"><code>def gcd(a, b):
     while b:
         a, b = b, a % b
     return a</code></pre>
-            <figcaption>Euclid’s algorithm in seven languages, and in geometry: keep cutting off the largest square, and the side of the last one divides both sides of the rectangle.</figcaption>
+            <figcaption>Euclid’s algorithm in seven languages. Keep cutting off the largest square: the side of the last one divides both sides of the rectangle.</figcaption>
           </figure>
         </div>
 
         <div class="skills">
           <article class="skill">
-            <figure class="fig" data-figure="complexity"><figcaption>A search tree stays shallow while it grows; the curves show what that is worth.</figcaption></figure>
+            <figure class="fig" data-figure="complexity"><figcaption>A balanced search tree stays shallow as it grows. The curves compare the cost.</figcaption></figure>
             <h3>Computer science</h3>
-            <ul class="tags"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#growth"/></svg>Algorithm design &amp; complexity analysis</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tree"/></svg>Data structures</li></ul>
+            <ul class="tools"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#growth"/></svg>Algorithm design and complexity analysis</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#tree"/></svg>Data structures</li></ul>
           </article>
           <article class="skill">
             <figure class="fig" data-figure="integer"><figcaption>An integer program: cuts trim the region until its best corner is a whole number.</figcaption></figure>
             <h3>Quantitative methods</h3>
-            <ul class="tags"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#numpy"/></svg>NumPy</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pandas"/></svg>pandas</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#frontier"/></svg>Portfolio optimisation</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#polytope"/></svg>Linear &amp; integer programming</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sheet"/></svg>Excel modelling</li></ul>
+            <ul class="tools"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#numpy"/></svg>NumPy</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pandas"/></svg>pandas</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#frontier"/></svg>Portfolio optimization</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#polytope"/></svg>Linear and integer programming</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sheet"/></svg>Excel modelling</li></ul>
           </article>
           <article class="skill">
             <figure class="fig" data-figure="agents"><figcaption>An agent’s loop: think, call a tool, read the result, repeat.</figcaption></figure>
-            <h3>AI &amp; software</h3>
-            <ul class="tags"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#agent"/></svg>LLM agents</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#nextjs"/></svg>Next.js</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#react"/></svg>React</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flask"/></svg>Flask</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sqlite"/></svg>SQLite</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#docker"/></svg>Docker</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#git"/></svg>Git</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#vitest"/></svg>Vitest</li></ul>
+            <h3>AI and software</h3>
+            <ul class="tools"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#agent"/></svg>LLM agents</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#nextjs"/></svg>Next.js</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#react"/></svg>React</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#flask"/></svg>Flask</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sqlite"/></svg>SQLite</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#docker"/></svg>Docker</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#git"/></svg>Git</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#vitest"/></svg>Vitest</li></ul>
           </article>
           <article class="skill">
-            <figure class="fig" data-figure="packets"><figcaption>Packets take the shortest path; when a link fails, they find another. <span class="hint">Click a link to cut it.</span></figcaption></figure>
+            <figure class="fig" data-figure="packets"><figcaption>Packets take the shortest path. When a link fails, they find another. <span class="hint">Click a link to cut it.</span></figcaption></figure>
             <h3>Tools</h3>
-            <ul class="tags"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>GitHub</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phpmyadmin"/></svg>phpMyAdmin</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#gusek"/></svg>GUSEK</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cisco"/></svg>Cisco Packet Tracer</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#office"/></svg>Microsoft Office</li></ul>
+            <ul class="tools"><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>GitHub</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phpmyadmin"/></svg>phpMyAdmin</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#gusek"/></svg>GUSEK</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cisco"/></svg>Cisco Packet Tracer</li><li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#office"/></svg>Microsoft Office</li></ul>
           </article>
           <article class="skill">
             <figure class="fig" data-figure="levenshtein"><figcaption>The word for mathematics in two of my languages at a time, and the fewest edits from one to the other.</figcaption></figure>
             <h3>Languages</h3>
-            <ul class="tags"><li>Italian (native)</li><li>Romanian (native)</li><li>English (fluent)</li></ul>
+            <ul class="tools"><li>Italian (native)</li><li>Romanian (native)</li><li>English (fluent)</li></ul>
           </article>
           <article class="skill">
             <figure class="fig" data-figure="mario"><figcaption>Every CS50 student builds this pyramid out of hashes, in C, in the first weeks.</figcaption></figure>
             <h3>Certifications</h3>
-            <ul class="tags"><li>CS50x, Harvard University</li></ul>
+            <ul class="tools"><li>CS50x, Harvard University</li></ul>
           </article>
         </div>
+      </div>
+    </section>
 
-        <h3 class="interests-title">Interests</h3>
+    <!-- ================= INTERESTS ================= -->
+    <section id="interests">
+      <div class="container">
+        <header class="section-head"><h2>Interests</h2></header>
         <div class="interests">
-          <figure class="fig" data-figure="football"><figcaption><b>Football (10+ years)</b> A classic ball has 12 pentagons, always 12, as Euler’s formula demands.</figcaption></figure>
-          <figure class="fig" data-figure="pace"><figcaption><b>Running</b> One stride after another, at 180 steps a minute.</figcaption></figure>
-          <figure class="fig" data-figure="knight"><figcaption><b>Chess (club member)</b> A knight visits all 64 squares, each of them once.</figcaption></figure>
-          <figure class="fig" data-figure="attention"><figcaption><b>AI</b> Attention: each word looks at the words that give it its meaning.</figcaption></figure>
-          <figure class="fig" data-figure="zipf"><figcaption><b>Non-fiction</b> In a long text, the second most common word appears about half as often as the first. These are the words of this page.</figcaption></figure>
-          <figure class="fig" data-figure="compound"><figcaption><b>Personal finance</b> Interest paid more and more often tends to <math><mi>e</mi></math>.</figcaption></figure>
+          <figure class="fig" data-figure="football"><figcaption><b>Football (10+ years)</b> <span>A ball of hexagons and pentagons always has 12 pentagons, by Euler’s formula.</span></figcaption></figure>
+          <figure class="fig" data-figure="pace"><figcaption><b>Running</b> <span>One stride after another, at 180 steps a minute.</span></figcaption></figure>
+          <figure class="fig" data-figure="knight"><figcaption><b>Chess (club member)</b> <span>A knight visits all 64 squares, each of them once.</span></figcaption></figure>
+          <figure class="fig" data-figure="attention"><figcaption><b>AI</b> <span>Attention: each word looks at the words that give it its meaning.</span></figcaption></figure>
+          <figure class="fig" data-figure="zipf"><figcaption><b>Non-fiction</b> <span>The second most common word turns up about half as often as the first. Counted on this page.</span></figcaption></figure>
+          <figure class="fig" data-figure="compound"><figcaption><b>Personal finance</b> <span>Interest paid more and more often tends to <math><mi>e</mi></math>.</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -520,10 +431,10 @@
         <header class="section-head"><h2>Contact</h2></header>
         <div class="contact-grid">
           <dl class="contact">
-            <div><dt><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Email</dt><dd><a href="mailto:andreiciubara1@gmail.com">andreiciubara1@gmail.com</a><button class="copy-btn" type="button" data-copy="andreiciubara1@gmail.com" title="Copy the address"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg><span class="visually-hidden" aria-live="polite">Copy the address</span></button></dd></div>
-            <div><dt><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"/></svg>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/andreivasileciubara">linkedin.com/in/andreivasileciubara</a></dd></div>
-            <div><dt><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>GitHub</dt><dd><a href="https://github.com/AndreiCiubara">github.com/AndreiCiubara</a></dd></div>
-            <div><dt><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Based in</dt><dd>Milan, Italy</dd></div>
+            <div class="line"><dt><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Email</dt><dd class="when"><a href="mailto:andreiciubara1@gmail.com">andreiciubara1@gmail.com</a><button class="copy-btn" type="button" data-copy="andreiciubara1@gmail.com" title="Copy the address"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#copy"/></svg><span class="visually-hidden" aria-live="polite">Copy the address</span></button></dd></div>
+            <div class="line"><dt><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#linkedin"/></svg>LinkedIn</dt><dd class="when"><a href="https://www.linkedin.com/in/andreivasileciubara">andreivasileciubara</a></dd></div>
+            <div class="line"><dt><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>GitHub</dt><dd class="when"><a href="https://github.com/AndreiCiubara">AndreiCiubara</a></dd></div>
+            <div class="line"><dt><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Based in</dt><dd class="when">Milan, Italy</dd></div>
           </dl>
           <figure class="fig fig-globe" data-figure="globe">
             <figcaption>Milan, 45.46° N, 9.19° E, with day and night as they are now. <span class="hint">Drag to turn the globe.</span></figcaption>
@@ -537,9 +448,9 @@
   <footer class="site-footer">
     <div class="container">
       <p class="qed" aria-hidden="true">∎</p>
-      <p>© 2026 Andrei Vasile Ciubara. All rights reserved. Built from scratch.</p>
-      <p>Set in Computer Modern and Inter. No figure on this page is a video: each one is computed in your browser.</p>
-      <p><a href="privacy.html">Privacy and cookies</a> · This site uses no cookies or trackers.</p>
+      <p><span class="copyright">©</span> 2026 Andrei Vasile Ciubara. All rights reserved.</p>
+      <p>Set in Computer Modern Sans. Your browser computes every figure on this page.</p>
+      <p><a href="privacy.html">Privacy and cookies</a> This site uses no cookies or trackers.</p>
     </div>
   </footer>
 

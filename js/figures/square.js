@@ -18,7 +18,7 @@ export default fig => {
       const steps = [[.2, 'x^2 + 10x = 39'], [4.7, 'x^2 + 10x + 25 = 64'], [6.6, '(x + 5)^2 = 8^2'], [8, 'x = 3']], bx = Math.max(X + 8 * u + 24, w * .55), wait = i => i ? 0 : (x + 12) * (1 - ease((s - 3.15) / .9)); steps.forEach(([at, eq], i) => { const v = easeOut((s - at) / .7); if (v > 0) { g.globalAlpha = v * (1 - out); tex(g, eq, bx, Y + 16 + i * (H - 26) / 3.4 + 6 * (1 - v) + wait(i), { size: i === 3 ? 19 : 16.5, align: 'left', color: i === 3 ? C.ink : C.ink2 }); } });
       // a scale of ten and a step of two
       g.globalAlpha = 1; const y = h - 18, a = 12, b = w - 12, Z = v => lerp(a, b, v / 10), m = 5.2 + 1.1 * Math.sin(t * .55); seg(g, a, y, b, y); stroke(g, C.ink3, 1); g.beginPath(); for (let i = 0; i <= 40; i++) { const l = i % 4 ? 3 : 7; g.moveTo(Z(i / 4), y); g.lineTo(Z(i / 4), y - l); } stroke(g, C.ink3, .9); for (let i = 0; i <= 10; i += 1) text(g, String(i), Z(i), y + 11, { size: 12, color: C.ink3 });
-      arrow(g, Z(m), y - 14, Z(m + 2), y - 14, C.ink, 1.6, 8); g.beginPath(); g.moveTo(Z(m), y - 19); g.lineTo(Z(m), y); stroke(g, C.ink, 1.1); g.beginPath(); g.moveTo(Z(m + 2), y - 11); g.lineTo(Z(m + 2), y); stroke(g, fade(C.ink, .6), 1, [2, 2]); text(g, '+2', Z(m + 1), y - 25, { size: 15, style: '700', color: C.ink });
+      arrow(g, Z(m), y - 14, Z(m + 2), y - 14, C.ink, 1.6, 8); g.beginPath(); g.moveTo(Z(m), y - 19); g.lineTo(Z(m), y); stroke(g, C.ink, 1.1); g.beginPath(); g.moveTo(Z(m + 2), y - 11); g.lineTo(Z(m + 2), y); stroke(g, fade(C.ink, .6), 1, [2, 2]); text(g, '+2', Z(m + 1), y - 25, { size: 15, face: 'title', color: C.ink });
     },
   };
 };

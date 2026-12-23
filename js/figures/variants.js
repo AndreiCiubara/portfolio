@@ -21,14 +21,14 @@ export default fig => {
       strand(false, 1); strand(false, -1);
       for (const b of items) {
         const x = X(b.i), y = cy + R * b.y, Y = cy - R * b.y, edge = clamp(Math.min(x, w - x) / 60), open = Math.abs(b.y); seg(g, x, y, x, Y); stroke(g, fade(b.hot ? C.ink : C.ink3, edge * (b.hot ? 1 : .55)), b.hot ? 2.2 : 1.1);
-        if (open > .34) { const size = 13, s1 = lerp(cy, y, .6), s2 = lerp(cy, Y, .6), turn = b.hot && flip > 0 && flip < 1 ? Math.abs(cos(Math.PI * flip)) : 1; for (const [c, yy] of [[b.base, s1], [pair[b.base], s2]]) { g.save(); g.translate(x, yy); g.scale(1, turn); text(g, c, 0, 0, { size: b.hot ? 15 : size, style: b.hot ? '700' : '', color: fade(b.hot ? C.ink : C.ink3, edge * clamp((open - .34) * 5)), halo: fig.ground, width: 5 }); g.restore(); } }
+        if (open > .34) { const size = 13, s1 = lerp(cy, y, .6), s2 = lerp(cy, Y, .6), turn = b.hot && flip > 0 && flip < 1 ? Math.abs(cos(Math.PI * flip)) : 1; for (const [c, yy] of [[b.base, s1], [pair[b.base], s2]]) { g.save(); g.translate(x, yy); g.scale(1, turn); text(g, c, 0, 0, { size: b.hot ? 15 : size, face: b.hot ? 'title' : 'text', color: fade(b.hot ? C.ink : C.ink3, edge * clamp((open - .34) * 5)), halo: fig.ground, width: 5 }); g.restore(); } }
       }
       strand(true, 1); strand(true, -1);
 
       /* the sequence, read three letters at a time */
       const y1 = h * .635; g.textBaseline = 'alphabetic'; for (let i = Math.max(0, Math.floor(lo)); i <= hi; i++) { const x = X(i), edge = clamp(Math.min(x, w - x) / 70), hot = i === v.at, inside = i >= codon && i < codon + 3; text(g, hot && changed > .5 ? v.to : gene[i], x, y1, { size: inside ? 17 : 15, face: 'mono', color: fade(inside ? C.ink : C.ink3, edge) }); if (i % 3 === 0) { seg(g, x - step * .5, y1 + 13, x - step * .5, y1 + 18); stroke(g, fade(C.ink3, edge * .7), 1); } }
       const bx = X(codon) - step * .5, a = travel; g.globalAlpha = a; box(g, bx + 1, y1 - 13, step * 3 - 2, 26, 4); stroke(g, C.ink, 1.3); seg(g, X(v.at), cy + R + 8, X(v.at), y1 - 17); stroke(g, fade(C.ink, .7), 1, [2, 3]);
-      const word = changed > .5 ? v.aa : v.from; text(g, word, bx + step * 1.5, y1 + 27, { size: 16.5, style: 'italic', color: C.ink }); g.globalAlpha = 1;
+      const word = changed > .5 ? v.aa : v.from; text(g, word, bx + step * 1.5, y1 + 27, { size: 16.5, color: C.ink }); g.globalAlpha = 1;
 
       /* the verdict */
       const y2 = h - 34, x0 = 24 + 58, x1 = w - 24 - 82, u = judge * (1 - back), x = lerp(x0, x1, lerp(.5, v.score, u)); seg(g, x0, y2, x1, y2); stroke(g, C.edge, 1); g.beginPath(); for (let i = 0; i <= 20; i++) { const X = lerp(x0, x1, i / 20); g.moveTo(X, y2); g.lineTo(X, y2 - (i % 5 ? 4 : 8)); } stroke(g, C.edge, 1);

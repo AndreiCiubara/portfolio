@@ -79,11 +79,11 @@ export function partial(g, points, t) {
 
 /* ---- text ---- */
 
-const faces = { serif: '"CMU Serif", Georgia, serif', sans: 'Inter, system-ui, sans-serif', mono: '"CMU Typewriter", monospace', math: '"LM Math", "CMU Serif", serif' };
-export const font = (size, face = 'serif', style = '') => `${style} ${size}px ${faces[face]}`;
+const faces = { text: '"CM Sans", "LM Math", Arial, sans-serif', title: '"CM Demi", "CM Sans", Arial, sans-serif', mono: '"CMU Typewriter", monospace', math: '"LM Math", serif' };
+export const font = (size, face = 'text') => `${size}px ${faces[face]}`;
 
-export function text(g, string, x, y, { size = 13, face = 'serif', style = '', color = C.ink2, align = 'center', base = 'middle', halo, width = 4 } = {}) {
-  g.font = font(size, face, style); g.textAlign = align; g.textBaseline = base === 'middle' ? 'alphabetic' : base;
+export function text(g, string, x, y, { size = 13, face = 'text', color = C.ink2, align = 'center', base = 'middle', halo, width = 4 } = {}) {
+  g.font = font(size, face); g.textAlign = align; g.textBaseline = base === 'middle' ? 'alphabetic' : base;
   if (base === 'middle') y += size * (face === 'math' ? .25 : .31);
   if (halo) { g.strokeStyle = halo; g.lineWidth = width; g.lineJoin = 'round'; g.strokeText(string, x, y); }
   g.fillStyle = color; g.fillText(string, x, y);

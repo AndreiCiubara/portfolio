@@ -10,9 +10,9 @@ places the symbols; `photo.jpg` and `cutout.png` are its two inputs. This script
     symbols.json            where each of them is in that picture, and the sizes in use
     dark.bin.gz, light.bin.gz
                             one record per symbol of the portrait: place, size, glyph, angle, grey, depth
-    photo.webp              the photograph in greys, without its background, in the same frame
 
-The two stills in that folder, for readers without WebGL, are pictures of the finished figure.
+The photograph under the lens is made by portrait_photo.py. The two stills in that folder, for readers
+without WebGL, are pictures of the finished figure.
 """
 
 import gzip
@@ -195,14 +195,6 @@ def main():
         print(theme, len(items), "symbols", (folder / f"{theme}.bin.gz").stat().st_size // 1024, "KB")
     (folder / "symbols.json").write_text(json.dumps(info, separators=(",", ":")) + "\n")
 
-    size = (mp.WIDTH * 3, mp.HEIGHT * 3)
-    grey = cv2.cvtColor(cv2.imread(photo_path), cv2.COLOR_BGR2GRAY)
-    half = move * 3 / mp.Q
-    grey = cv2.warpAffine(grey, half, size, flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
-    alpha = cv2.warpAffine(cv2.imread(cutout, cv2.IMREAD_UNCHANGED)[..., 3], half, size, flags=cv2.INTER_AREA)
-    alpha = np.clip((cv2.GaussianBlur(alpha.astype(np.float32), (0, 0), 0.8) / 255 - 0.55) / 0.4, 0, 1)
-    picture = np.dstack([grey] * 3 + [np.round(alpha * 255).astype(np.uint8)])
-    cv2.imwrite(str(folder / "photo.webp"), picture, [cv2.IMWRITE_WEBP_QUALITY, 80])
     print(len(keys), "glyphs,", len(styles), "styles, sheet", sheet.shape)
 
 

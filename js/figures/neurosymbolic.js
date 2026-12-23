@@ -25,13 +25,13 @@ export default fig => {
       node(e, bw < 110 ? 'engine' : 'symbolic engine', engine); node(m, bw < 110 ? 'model' : 'language model', model);
       const arc = (from, to, up, u) => { const pts = []; for (let i = 0; i <= 30; i++) { const q = i / 30; pts.push([lerp(from, to, q), mid0 + up * (bh / 2 + 7 + 17 * Math.sin(Math.PI * q))]); } line(g, pts); stroke(g, C.edge, 1); const z = pts.at(-1), y = pts.at(-3); head(g, z[0], z[1], atan2(z[1] - y[1], z[0] - y[0]), 7, C.ink3); if (u > 0 && u < 1) { const k = pts[Math.round(ease(u) * 30)]; fill(disc(g, ...k, 3.6), C.ink); } };
       arc(e[0] + bw * .62, m[0] + bw * .38, -1, (s - 2.5) / .7); arc(m[0] + bw * .38, e[0] + bw * .62, 1, (s - 5.4) / .7);
-      const mid = (e[0] + m[0] + bw) / 2; text(g, 'stuck', mid, mid0 - bh / 2 - 31, { size: 13.5, style: 'italic', color: s > 2.4 && s < 3.4 ? C.ink : C.ink3 }); text(g, 'a new point', mid, mid0 + bh / 2 + 34, { size: 13.5, style: 'italic', color: s > 5.2 && s < 6.3 ? C.ink : C.ink3 });
+      const mid = (e[0] + m[0] + bw) / 2; text(g, 'stuck', mid, mid0 - bh / 2 - 31, { size: 13.5, color: s > 2.4 && s < 3.4 ? C.ink : C.ink3 }); text(g, 'a new point', mid, mid0 + bh / 2 + 34, { size: 13.5, color: s > 5.2 && s < 6.3 ? C.ink : C.ink3 });
 
       /* the proof as it grows */
       const top = Math.max(h * .4, mid0 + 62), gap = (h - top - 14) / 5.6; steps.forEach(([at, formula, note], i) => {
         const u = easeOut((s - at) / .5); if (u <= 0) return; const y = top + gap * (i + .5) + 5 * (1 - u); g.globalAlpha = u * (1 - out) * (i === 1 && s > 5 ? .55 : 1); let x = x0;
-        if (formula) { x += tex(g, formula, x, y, { size: i === 5 ? Math.min(19, (w - x0 - 34) / 8.53) : 17, align: 'left', color: C.ink }) + 14; if (note && !(small && i === 4)) text(g, note, x, y, { size: 14.5, style: 'italic', align: 'left', color: C.ink3 }); }
-        else { if (i === 2 && w < 340) note = 'let D halve BC'; const shown = i === 2 ? note.slice(0, Math.ceil((s - at) * 34)) : note; text(g, shown, x, y, { size: i === 2 ? (small ? 13.8 : 16.5) : 14.5, style: 'italic', align: 'left', color: i === 2 ? C.ink : C.ink3 }); if (i === 2 && shown.length < note.length) { const W = g.measureText(shown).width; g.fillStyle = C.ink; g.fillRect(x + W + 3, y - 8, 1.4, 16); } }
+        if (formula) { x += tex(g, formula, x, y, { size: i === 5 ? Math.min(19, (w - x0 - 34) / 8.53) : 17, align: 'left', color: C.ink }) + 14; if (note && !(small && i === 4)) text(g, note, x, y, { size: 14.5, align: 'left', color: C.ink3 }); }
+        else { if (i === 2 && w < 340) note = 'let D halve BC'; const shown = i === 2 ? note.slice(0, Math.ceil((s - at) * 34)) : note; text(g, shown, x, y, { size: i === 2 ? (small ? 13.8 : 16.5) : 14.5, align: 'left', color: i === 2 ? C.ink : C.ink3 }); if (i === 2 && shown.length < note.length) { const W = g.measureText(shown).width; g.fillStyle = C.ink; g.fillRect(x + W + 3, y - 8, 1.4, 16); } }
         if (i === 5) tex(g, '∎', small ? x : x1 - 6, y, { size: 17, color: C.ink });
       });
       // what the model weighs before it speaks

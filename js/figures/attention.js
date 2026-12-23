@@ -11,7 +11,7 @@ export default fig => {
       // every word looks a little at its neighbours; the chosen one looks where its weights say
       for (let i = 0; i < n; i++) for (let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) { g.beginPath(); g.moveTo(x0 + 5, Y(i)); g.bezierCurveTo(lerp(x0, x1, .5), Y(i), lerp(x0, x1, .5), Y(j), x1 - 5, Y(j)); stroke(g, fade(C.ink3, .16), .8); }
       if (m < 1) for (const j in look[old]) curve(old, +j, look[old][j], .85 * (1 - m)); for (const j in look[now]) curve(now, +j, look[now][j] * (.3 + .7 * m), .85 * m);
-      words.forEach((s, i) => { text(g, s, x0, Y(i), { size, align: 'right', style: i === now ? '700' : '', color: i === now ? C.ink : C.ink3 }); const v = (look[now][i] || 0) * m; text(g, s, x1, Y(i), { size, align: 'left', style: v > .3 ? '700' : '', color: v > .12 ? C.ink : C.ink3 }); });
+      words.forEach((s, i) => { text(g, s, x0, Y(i), { size, align: 'right', color: i === now ? C.ink : C.ink3 }); const v = (look[now][i] || 0) * m; text(g, s, x1, Y(i), { size, align: 'left', color: v > .12 ? C.ink : C.ink3 }); });
     },
   };
 };

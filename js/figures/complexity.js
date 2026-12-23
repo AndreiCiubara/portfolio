@@ -19,7 +19,7 @@ export default fig => {
       for (const n of all) if (n.up && n.x !== null) { seg(g, X(n.up.x), Y(n.up.y), X(n.x), Y(n.y)); stroke(g, C.edge, 1); }
       const steps = found ? found.t / .42 : 0; if (found) { const p = found.path.slice(0, Math.floor(steps) + 1).map(n => [X(n.x), Y(n.y)]); if (p.length > 1) { line(g, p); stroke(g, C.ink, 2.2); } }
       for (const n of all) { if (n.x === null) continue; const i = found ? found.path.indexOf(n) : -1, on = i >= 0 && i <= steps, u = easeOut(n.age * 3); disc(g, X(n.x), Y(n.y), (on ? 4.6 : 3.5) * u); fill(g, on ? C.ink : fig.ground); disc(g, X(n.x), Y(n.y), (on ? 4.6 : 3.5) * u); stroke(g, on ? C.ink : C.ink2, 1.1); }
-      text(g, found ? `${size} numbers, ${found.path.length} comparisons` : `${size} number${size === 1 ? '' : 's'}`, 6, h - 9, { size: 13.5, style: 'italic', align: 'left', color: C.ink3 });
+      text(g, found ? `${size} numbers, ${found.path.length} comparisons` : `${size} number${size === 1 ? '' : 's'}`, 6, h - 9, { size: 13.5, align: 'left', color: C.ink3 });
       // growth curves
       const x0 = m + 14, x1 = w - 6, y0 = h - 20, y1 = 8, N = 24, u = ease(t / 2.6), P = f => { const pts = []; for (let i = 0; i <= 60; i++) { const n = lerp(1, N, i / 60), v = f(n) / N; if (v > 1.02) { break; } pts.push([lerp(x0, x1, (n - 1) / (N - 1)), lerp(y0, y1, v)]); } return pts; };
       seg(g, x0, y0, x1, y0); stroke(g, C.edge, 1); seg(g, x0, y0, x0, y1); stroke(g, C.edge, 1); tex(g, 'n', x1 - 3, y0 + 11, { size: 14, color: C.ink3 });

@@ -26,7 +26,7 @@ export default fig => {
       for (const [x, y, on] of points) { disc(g, X(x), Y(y), on ? 2.5 : 1.5); fill(g, on ? C.ink : fade(C.ink3, .5)); }
       const prev = stages[Math.max(0, i - 1)].z, m = i ? ease((v - .45) / .4) : 1, z = [lerp(prev[0], S.z[0], m), lerp(prev[1], S.z[1], m)], [zx, zy] = at(z), whole = i === stages.length - 1 && m >= 1, k = hypot(obj[0], -obj[1]);
       seg(g, zx - 60 * obj[1] / k, zy - 60 * obj[0] / k, zx + 60 * obj[1] / k, zy + 60 * obj[0] / k); stroke(g, fade(C.ink3, .8), 1); arrow(g, zx, zy, zx + 30 * obj[0] / k, zy - 30 * obj[1] / k, C.ink, 1.4, 7); disc(g, zx, zy, 5); fill(g, whole ? C.ink : fig.ground); disc(g, zx, zy, 5); stroke(g, C.ink, 1.8);
-      const label = `(${z.map(c => Math.abs(c - Math.round(c)) < 1e-6 ? Math.round(c) : c.toFixed(2)).join(', ')})`; tex(g, label, w - 8, 12, { size: 15, align: 'right', color: C.ink }); text(g, whole ? 'whole: optimal' : i ? `cut ${i}` : 'relaxation', w - 8, 32, { size: 13.5, style: 'italic', align: 'right', color: C.ink3 }); g.globalAlpha = 1;
+      const label = `(${z.map(c => Math.abs(c - Math.round(c)) < 1e-6 ? Math.round(c) : c.toFixed(2)).join(', ')})`; tex(g, label, w - 8, 12, { size: 15, align: 'right', color: C.ink }); text(g, whole ? 'whole: optimal' : i ? `cut ${i}` : 'relaxation', w - 8, 32, { size: 13.5, align: 'right', color: C.ink3 }); g.globalAlpha = 1;
     },
   };
 };

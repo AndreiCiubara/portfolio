@@ -189,7 +189,7 @@ export default async function (host) {
         const [x, y] = W(chosen); picked = chosen; figure.ease(firm); this.move({ x: x + way[0], y: y + way[1] }); this.up();
       },
       draw(g) {
-        if (!proof) { text(g, 'Loading the prover', fig.w / 2, fig.h / 2, { size: 15, style: 'italic', color: C.ink3 }); return; }
+        if (!proof) { text(g, 'Loading the prover', fig.w / 2, fig.h / 2, { size: 15, color: C.ink3 }); return; }
         const k = live(), { nodes } = proof, all = shapes().filter((s, i, a) => a.findIndex(q => q[0] === s[0] && q[1].join() === s[1].join()) === i); place(all); busy = [];
         if (trail.length > 2) for (const q of proof.names) { const i = figure.index.get(q); for (let part = 0; part < 3; part++) { g.beginPath(); for (let j = floor(trail.length * part / 3); j <= min(trail.length - 1, floor(trail.length * (part + 1) / 3)); j++) { const x = views[1] + views[0] * trail[j][i], y = views[2] - views[0] * trail[j][i + 1]; j === floor(trail.length * part / 3) ? g.moveTo(x, y) : g.lineTo(x, y); } stroke(g, fade(C.ink, .06 + .08 * part), 2.5); } }
         // The hypotheses, drawn in their order
@@ -205,7 +205,7 @@ export default async function (host) {
           const n = nodes.find(m => m.points?.includes(q)), t = span(done, n.t, n.t + .4); if (!t) continue; const [x, y] = W(q), l = labels.get(q), color = n.kind === 'added' ? C.c2 : C.ink, on = picked === q || (!picked && fig.pointer.inside && near(fig.pointer) === q) || (chosen === q && document.activeElement === fig.canvas);
           const glide = motion.still ? 1 : .12; l.angle += atan2(sin(l.to - l.angle), cos(l.to - l.angle)) * glide; l.far += (l.reach - l.far) * glide; if (on) { disc(g, x, y, 11); fill(g, fade(color, .14)); } disc(g, x, y, (on ? 4.6 : 3.6) * t); fill(g, fig.ground); stroke(g, color, 1.6); g.globalAlpha = t; tex(g, label(q), x + l.far * cos(l.angle), y + l.far * sin(l.angle), { size: fig.w < 480 ? 14 : 16.5, color, halo: fade(fig.ground, .85), width: 3 }); g.globalAlpha = 1;
         }
-        text(g, fig.w < 480 ? 'Drag any point' : 'Drag any point: the hypotheses stay true, and the proof with them.', 20, fig.h - 18, { size: 13.5, style: 'italic', align: 'left', color: C.ink3, halo: fig.ground });
+        text(g, fig.w < 480 ? 'Drag any point' : 'Drag any point: the hypotheses stay true, and the proof with them.', 20, fig.h - 18, { size: 13.5, align: 'left', color: C.ink3, halo: fig.ground });
       },
       hover: true,
     };

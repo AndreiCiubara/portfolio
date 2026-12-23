@@ -30,7 +30,7 @@ export default fig => {
     layout(w, h) {
       wide = w > h; S = wide ? min(h - 36, w * .45) : min(w, h * .47); S = Math.floor(S / 8) * 8;
       // The refuted rays are short, so the centre sits off the middle and the tree can be larger
-      const x = wide ? S + 14 : 0, y = wide ? 0 : S + 34, W = w - x, H = h - y, g = fig.g; g.font = font(12.5, 'serif', '700');
+      const x = wide ? S + 14 : 0, y = wide ? 0 : S + 34, W = w - x, H = h - y, g = fig.g; g.font = font(13.5);
       const reach = tree.map(n => [cos(n.a), sin(n.a), n.far ? 1 : LOW, 12 + g.measureText(n.text + '!').width]), side = (r, k, s) => max(...reach.map(e => s * e[k] * (e[2] * r + e[3])));
       R = 40; while (side(R + 1, 0, 1) + side(R + 1, 0, -1) < W - 4 && side(R + 1, 1, 1) + side(R + 1, 1, -1) < H - 6) R++;
       cx = x + (W - side(R, 0, 1) + side(R, 0, -1)) / 2; cy = y + (H - side(R, 1, 1) + side(R, 1, -1)) / 2;
@@ -60,7 +60,7 @@ export default fig => {
         }
         const [x, y] = P(m.a, lerp(R * .05, r1, a)); fill(disc(g, x, y, on ? 3 : m.works ? 2.6 : 1.7), color);
         // the name of the move, set along its ray
-        const flip = cos(m.a) < -.001, [lx, ly] = P(m.a, (m.far ? R : r2) + 9); g.save(); g.translate(lx, ly); g.rotate(flip ? m.a + Math.PI : m.a); text(g, m.text + (m.works ? '!' : ''), 0, 0, { size: on || m.works ? 13.5 : 12, align: flip ? 'right' : 'left', color: on || m.works ? C.ink : fade(C.ink3, .95 * u), style: m.works ? '700' : '' }); g.restore();
+        const flip = cos(m.a) < -.001, [lx, ly] = P(m.a, (m.far ? R : r2) + 9); g.save(); g.translate(lx, ly); g.rotate(flip ? m.a + Math.PI : m.a); text(g, m.text + (m.works ? '!' : ''), 0, 0, { size: on || m.works ? 13.5 : 12, align: flip ? 'right' : 'left', color: on || m.works ? C.ink : fade(C.ink3, .95 * u), face: m.works ? 'title' : 'text' }); g.restore();
       }
       if (now.k >= 0) { const r = n.replies[now.k], u = ease((now.s - .9) / .7), v = ease((now.s - 2.1) / .7); if (r) { g.beginPath(); if (u > 0) branch(g, n.a, r1, lerp(n.a, r.a, u), lerp(r1, r2, u)); stroke(g, C.ink, 1.9); if (r.mate && v > 0) { line(g, [P(r.a, r2), P(r.a, lerp(r2, R, v))]); stroke(g, C.ink, 1.9); fill(disc(g, ...P(r.a, lerp(r2, R, v)), 3.4), C.ink); } if (u > .9) fill(disc(g, ...P(r.a, r2), r.mate ? 2.4 : 0), C.ink); } }
       fill(disc(g, cx, cy, 3.4), C.ink);
@@ -77,10 +77,10 @@ export default fig => {
       g.restore();
 
       /* the line in notation */
-      const y = S + 21; let x = 0; const word = (t, style, color) => { text(g, t, x, y, { size: 16.5, align: 'left', style, color }); x += g.measureText(t).width; };
-      word('1. ', '', C.ink3); word(n.text + (now.hunting ? '?' : n.works ? '!' : '?'), '700', C.ink);
-      if (reply && now.s > times[1]) { word('  ' + reply.text, '', C.ink); if (!reply.mate) word('  and there is no mate', 'italic', C.ink3); }
-      if (reply?.mate && now.s > times[2]) { word('  2. ', '', C.ink3); word(reply.end, '700', C.ink); }
+      const y = S + 21; let x = 0; const word = (t, color, face) => { text(g, t, x, y, { size: 17, align: 'left', face, color }); x += g.measureText(t).width; };
+      word('1. ', C.ink3); word(n.text + (now.hunting ? '?' : n.works ? '!' : '?'), C.ink, 'title');
+      if (reply && now.s > times[1]) { word('  ' + reply.text, C.ink); if (!reply.mate) word('  and there is no mate', C.ink3); }
+      if (reply?.mate && now.s > times[2]) { word('  2. ', C.ink3); word(reply.end, C.ink, 'title'); }
     },
   };
 };

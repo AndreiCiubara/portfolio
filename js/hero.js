@@ -4,12 +4,7 @@ import { unzip } from './data.js';
 import { C, PI, TAU, clamp, cos, ease, exp, hypot, lerp, sin } from './draw.js';
 import { motion, mount } from './figure.js';
 
-const W = 394, H = 311, NONE = 0, FACE = 1, SHAPES = { math: 2, cs: 3, ai: 4 };
-const captions = {
-  math: 'The Hopf fibration: each point of a sphere becomes a circle, and any two of the circles are linked.',
-  cs: 'A Hilbert curve: one line of bits that visits every cell of a cube.',
-  ai: 'Gradient descent on a loss landscape: every path runs downhill.',
-};
+const W = 394, H = 311, NONE = 0, FACE = 1, SHAPES = { face: FACE, math: 2, cs: 3, ai: 4 };
 
 /* ---- the three shapes ---- */
 
@@ -153,7 +148,7 @@ async function read(theme, info) {
 /* ---- the figure ---- */
 
 export default async function hero(figure, buttons, still) {
-  const section = figure.closest('.hero'), caption = figure.querySelector('.portrait-caption'), narrow = matchMedia('(max-width: 980px)'), touch = matchMedia('(hover: none)');
+  const section = figure.closest('.hero'), narrow = matchMedia('(max-width: 980px)');
   const info = await (await fetch('assets/portrait/symbols.json')).json(), name = () => (C.dark ? 'dark' : 'light');
   let theme = name(), [marks, sheet] = await Promise.all([read(theme, info), picture('assets/portrait/symbols.webp')]);
 
@@ -173,16 +168,10 @@ export default async function hero(figure, buttons, still) {
     const load = () => { gl.bindBuffer(gl.ARRAY_BUFFER, data); gl.bufferData(gl.ARRAY_BUFFER, marks, gl.STATIC_DRAW); }; load();
 
     /* what is shown, and when it changes */
-    let from = NONE, to = FACE, progress = 0, hold = 9, turnOf = 0, chosen = null, frame = [0, 0, 1, 1], middle = [0, 0], tilt = [0, 0], aim = [0, 0], over = false, lens = { x: 0, y: 0, r: 0, tx: 0, ty: 0 }, idle = 2.4, glide = -1, shown = 0, lift = 0;
-    const words = () => captions[Object.keys(SHAPES).find(k => SHAPES[k] === to)] || `The author, in ${(marks.length / 10).toLocaleString('en')} mathematical symbols. ${touch.matches ? 'Touch' : 'Point at'} the portrait to see the photograph.`;
-    function go(shape, seconds) { if (shape === to) { hold = seconds; return; } from = progress < .5 ? from : to; to = shape; progress = motion.still ? 2 : 0; hold = seconds; glide = -1; idle = 5; buttons.forEach(b => b.setAttribute('aria-pressed', SHAPES[b.dataset.shape] === to)); caption.classList.add('off'); setTimeout(() => { caption.textContent = words(); caption.classList.remove('off'); }, motion.still ? 0 : 260); fig.redraw(); }
-    caption.textContent = words();
-    buttons.forEach(b => {
-      const shape = SHAPES[b.dataset.shape]; let timer; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', () => { clearTimeout(timer); if (chosen === shape) { chosen = null; go(FACE, 10); } else { chosen = shape; go(shape, 20); } });
-      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') timer = setTimeout(() => go(shape, 20), 140); });
-      b.addEventListener('pointerleave', () => { clearTimeout(timer); if (chosen !== shape) hold = Math.min(hold, 3); });
-    });
+    let from = NONE, to = FACE, progress = 0, hold = 9, turnOf = 0, frame = [0, 0, 1, 1], middle = [0, 0], tilt = [0, 0], aim = [0, 0], over = false, lens = { x: 0, y: 0, r: 0, tx: 0, ty: 0 }, idle = 2.4, glide = -1, shown = 0, lift = 0;
+    const total = buttons[0].querySelector('span'), told = () => { total.textContent = `${(marks.length / 10).toLocaleString('en')} symbols`; }; told();
+    function go(shape, seconds) { if (shape === to) { hold = seconds; return; } from = progress < .5 ? from : to; to = shape; progress = motion.still ? 2 : 0; hold = seconds; glide = -1; idle = 5; buttons.forEach(b => b.setAttribute('aria-pressed', SHAPES[b.dataset.shape] === to)); fig.redraw(); }
+    buttons.forEach(b => b.addEventListener('click', () => go(SHAPES[b.dataset.shape], 24)));
     const inside = (x, y) => x > frame[0] - 197 * frame[2] && x < frame[0] + 197 * frame[2] && y > frame[1] - 150 * frame[2];
     section.addEventListener('pointermove', e => { const r = fig.canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; aim = [clamp((x - frame[0]) / fig.w * 1.6, -1, 1), clamp((y - frame[1]) / fig.h * 1.6, -1, 1)]; over = to === FACE && inside(x, y); if (over) { if (lens.r < 2) { lens.x = x; lens.y = y; } lens.tx = x; lens.ty = y; idle = 5; glide = -1; if (motion.still) { lens.x = x; lens.y = y; lens.r = 42 * frame[2]; } } else if (motion.still) lens.r = 0; fig.redraw(); });
     section.addEventListener('pointerleave', () => { aim = [0, 0]; over = false; if (motion.still) { lens.r = 0; fig.redraw(); } });
@@ -192,7 +181,7 @@ export default async function hero(figure, buttons, still) {
     return {
       still: 4,
       layout() { const a = figure.getBoundingClientRect(), b = fig.canvas.getBoundingClientRect(), box = figure.querySelector('.portrait-box')?.getBoundingClientRect() || a, s = box.width / W, wide = !narrow.matches, x = box.left - b.left, y = box.top - b.top; frame = [x + 197 * s, y + 150 * s, s, wide ? Math.min((fig.w - x) * .49, fig.h * .47) : box.height * .43]; middle = wide ? [(x + fig.w) / 2 - frame[0], fig.h / 2 - frame[1]] : [0, 4 * s]; },
-      theme() { if (theme === name()) return; const t = theme = name(); read(t, info).then(m => { if (theme === t) { marks = m; load(); if (to === FACE) caption.textContent = words(); fig.redraw(); } }); },
+      theme() { if (theme === name()) return; const t = theme = name(); read(t, info).then(m => { if (theme === t) { marks = m; load(); told(); fig.redraw(); } }); },
       step(dt, t) {
         shown = Math.min(1, shown + dt / .7); progress = Math.min(2, progress + dt / (from === NONE ? 2.5 : 2.1));
         lift = clamp((64 - fig.canvas.getBoundingClientRect().top - frame[1] + 150 * frame[2]) / (380 * frame[2])); if (lift > .02) { glide = -1; idle = Math.max(idle, 2); } // the portrait dissolves as it leaves the page at the top
@@ -200,7 +189,7 @@ export default async function hero(figure, buttons, still) {
         // now and then the lens crosses the face by itself, and the symbols build something else
         if (to === FACE && progress >= 1 && !over) { idle -= dt; if (glide < 0 && idle < 0 && photo) glide = 0; if (glide >= 0) { glide += dt / 5.2; const u = ease(glide); lens.tx = frame[0] + lerp(-62, 66, u) * frame[2]; lens.ty = frame[1] + (-6 - 26 * sin(PI * u)) * frame[2]; if (lens.r < 1) { lens.x = lens.tx; lens.y = lens.ty; } if (glide > 1) { glide = -1; idle = 7; } } }
         const want = to !== FACE || !photo || lift > .02 ? 0 : over ? 42 : glide >= 0 ? 46 * Math.min(1, 5 * glide, 5 * (1 - glide)) : 0; lens.r += (want * frame[2] - lens.r) * (1 - exp(-dt * 7)); if (lens.r < .6 && !want) lens.r = 0; const m = 1 - exp(-dt * 11); lens.x += (lens.tx - lens.x) * m; lens.y += (lens.ty - lens.y) * m;
-        if (!over && glide < 0) hold -= dt; if (hold < 0) { if (to === FACE) { const order = Object.values(SHAPES); go(order[turnOf++ % 3], 9); } else { chosen = null; go(FACE, 12); } }
+        if (!over && glide < 0) hold -= dt; if (hold < 0) { if (to === FACE) go(2 + turnOf++ % 3, 9); else go(FACE, 12); }
       },
       draw() {
         const c = C.dark ? [.961, .961, .961] : [.098, .098, .098], a = [tilt[0] * .16, -tilt[1] * .1]; gl.viewport(0, 0, fig.canvas.width, fig.canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);

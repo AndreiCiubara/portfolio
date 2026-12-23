@@ -2,7 +2,7 @@
 // behind it all the months before; beside it the correlations and the weights; below the growth of one dollar. One clock moves everything.
 import { mount, motion } from '../figure.js';
 import { table } from '../data.js';
-import { C, TAU, abs, acos, box, clamp, cos, disc, exp, fade, fill, floor, hypot, lerp, line, log, max, min, range, rng, round, seg, sign, sin, sqrt, stroke, text } from '../draw.js';
+import { C, TAU, abs, acos, box, clamp, cos, disc, exp, fade, fill, floor, font, hypot, lerp, line, log, max, min, range, rng, round, seg, sign, sin, sqrt, stroke, text } from '../draw.js';
 
 const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const money = v => v >= 9.95 ? `$${round(v)}` : `$${v.toFixed(2)}`, percent = (v, d = 0) => `${v < 0 ? '−' : ''}${abs(100 * v).toFixed(d)}%`;
@@ -48,7 +48,7 @@ export default async function (host) {
     // Every label takes the clearest place around its point, and leaves it only for one that is much better
     const ways = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]].flatMap(([a, b]) => (b ? [1, 1.7, 2.5] : [1]).map(k => [a, b * k]));
     function settle(g, dots, big, front) {
-      const first = !labels; labels ??= dots.map((_, i) => { g.font = `${small ? 11 : 12}px "CMU Serif"`; return { w: g.measureText(industries[i]).width, x: 0, y: -13, a: 1, way: -1 }; });
+      const first = !labels; labels ??= dots.map((_, i) => { g.font = font(small ? 11 : 12); return { w: g.measureText(industries[i]).width, x: 0, y: -13, a: 1, way: -1 }; });
       const offset = (i, [a, b]) => [a * (labels[i].w / 2 + (b ? 4 : 9)), b * (a ? 11 : 14)], hits = (x, y, w, h, px, py, r) => max(0, w / 2 + r - abs(px - x)) * max(0, h / 2 + r - abs(py - y));
       const cost = (i, way, k) => {
         const q = labels[i], [ox, oy] = offset(i, way), x = dots[i][0] + ox, y = dots[i][1] + oy; let c = 26 * hypot(way[0], way[1] * 1.3) + (way[0] < 0 ? 8 : 0) + (x - q.w / 2 < l + 2 || x + q.w / 2 > r + 12 || y > b - 8 ? 900 : 0);
@@ -101,7 +101,7 @@ export default async function (host) {
         const c = curve(q); line(g, c); g.lineTo(c.at(-1)[0], b); g.lineTo(c[0][0], b); g.closePath(); fill(g, fade(ground, .8));
         for (const v of small ? [.1, .2] : [.1, .15, .2, .25, .3]) { seg(g, X(v), b, X(v), b + 5); stroke(g, C.edge); text(g, percent(v), X(v), b + 16, { size: 12, color: C.ink3 }); }
         for (const v of [-.1, -.05, 0, .05, .1, .15, .2, .25]) { const a = clamp((v - r0) / .01) * clamp((r1 - v) / .01); if (a <= 0) continue; seg(g, l, Y(v), r, Y(v)); stroke(g, fade(C.ink, a * (v ? .07 : .2))); text(g, percent(v), l - 8, Y(v), { size: 12, align: 'right', color: fade(C.ink3, a) }); }
-        seg(g, l, b, r, b); stroke(g, C.edge); text(g, 'risk in a year', small ? r : 10, b + 16, { size: 12.5, style: 'italic', align: small ? 'right' : 'left', color: C.ink3 }); if (!small) text(g, 'return over cash in a year', l + 2, t - 13, { size: 12.5, style: 'italic', align: 'left', color: C.ink3, halo: ground });
+        seg(g, l, b, r, b); stroke(g, C.edge); text(g, 'risk in a year', small ? r : 10, b + 16, { size: 12.5, align: small ? 'right' : 'left', color: C.ink3 }); if (!small) text(g, 'return over cash in a year', l + 2, t - 13, { size: 12.5, align: 'left', color: C.ink3, halo: ground });
         // The feasible region: random mixes of the twelve
         const V = covariance(T); g.beginPath(); for (let c = 0; c < cloud; c += small ? 2 : 1) { let v = 0, m = 0; for (let i = 0; i < N; i++) { const w = mixes[c * N + i]; if (w < 1e-3) continue; const row = V[i]; let sum = .5 * w * row[i]; for (let j = 0; j < i; j++) sum += mixes[c * N + j] * row[j]; v += 2 * w * sum; m += w * at(D.mean, i, T); } const x = X(sqrt(v)), y = Y(m); g.rect(x - .6, y - .6, 1.2, 1.2); } fill(g, fade(C.ink, .3));
         settle(g, dots, range(S, s => [X(at2(place[s][0], T)), Y(at2(place[s][1], T))]), c);
@@ -115,7 +115,7 @@ export default async function (host) {
         dots.forEach(([x, y], i) => { const on = pair?.includes(i); disc(g, x, y, on ? 4.6 : 3); fill(g, on ? C.ink : fade(C.ink, .6)); if (!small || on) { const q = labels[i]; g.globalAlpha = on ? 1 : q.a; if (abs(q.y) > 17) { seg(g, x + q.x * .12, y + sign(q.y) * 5, x + q.x * .4, y + q.y - sign(q.y) * 6); stroke(g, fade(C.ink, .4), .8); } text(g, industries[i], x + q.x, y + q.y, { size: small ? 11 : 12, color: on ? C.ink : C.ink2, halo: fade(ground, .8), width: 3 }); g.globalAlpha = 1; } });
         for (const s of [...range(S).filter(s => s !== chosen), chosen]) { const [x, y] = [X(at2(place[s][0], T)), Y(at2(place[s][1], T))]; disc(g, x, y, s === chosen ? 6.5 : 5); fill(g, colour(s)); stroke(g, ground, 2); }
         if (probe !== null) { const [x, y] = [X(at3(probe, 0, q)), Y(at3(probe, 1, q))]; disc(g, x, y, 6); fill(g, ground); stroke(g, C.ink, 2); text(g, `risk ${percent(at3(probe, 0, q), 1)}, return ${percent(at3(probe, 1, q), 1)}`, x + 12, y - 14, { size: 13, align: x > r - 190 ? 'right' : 'left', color: C.ink, halo: ground }); }
-        text(g, small ? 'Efficient frontiers' : 'Efficient frontiers of twelve US industries', 20, 28, { size: small ? 16 : 19, align: 'left', color: C.ink, halo: ground }); text(g, small ? 'the past recedes behind the present' : 'The past recedes behind the present, back to 1959', 20, 50, { size: 13.5, style: 'italic', align: 'left', color: C.ink3, halo: ground });
+        text(g, small ? 'Efficient frontiers' : 'Efficient frontiers of twelve US industries', 20, 28, { size: small ? 16 : 19, align: 'left', color: C.ink, halo: ground }); text(g, small ? 'the past recedes behind the present' : 'The past recedes behind the present, back to 1959', 20, 50, { size: 13.5, align: 'left', color: C.ink3, halo: ground });
       },
       hover: true,
     };
@@ -150,8 +150,8 @@ export default async function (host) {
           text(g, percent(w[i]), max(from + max(w[i], share[i]) * scale + 6, from + 6), y, { size: small ? 11 : 12, align: 'left', color: on ? C.ink : C.ink3 });
         });
         g.strokeStyle = fade(C.ink, .38); g.lineWidth = .9; g.stroke(spark);
-        const y = y0 + d * N + 19; text(g, pair && pair[0] !== pair[1] ? `correlation ${rho(...pair, T).toFixed(2)}` : small ? 'correlation now, and since 1959' : 'correlations: now below, since 1959 above the diagonal', x0 + (pair ? d * N / 2 : small ? d * N / 2 - 14 : d * N / 2 - 26), y, { size: small ? 11.5 : 12.5, style: 'italic', color: pair ? C.ink : C.ink3 });
-        text(g, 'capital', from + 13, y, { size: small ? 11.5 : 12.5, style: 'italic', align: 'left', color: C.ink3 }); box(g, from, y - 4, 9, 8, 2); fill(g, tone); if (!small) { seg(g, from + 62, y - 6, from + 62, y + 6); stroke(g, C.ink, 1.5); text(g, 'risk', from + 68, y, { size: 12.5, style: 'italic', align: 'left', color: C.ink3 }); }
+        const y = y0 + d * N + 19; text(g, pair && pair[0] !== pair[1] ? `correlation ${rho(...pair, T).toFixed(2)}` : small ? 'correlation now, and since 1959' : 'correlations: now below, since 1959 above the diagonal', x0 + (pair ? d * N / 2 : small ? d * N / 2 - 14 : d * N / 2 - 26), y, { size: small ? 11.5 : 12.5, color: pair ? C.ink : C.ink3 });
+        text(g, 'capital', from + 13, y, { size: small ? 11.5 : 12.5, align: 'left', color: C.ink3 }); box(g, from, y - 4, 9, 8, 2); fill(g, tone); if (!small) { seg(g, from + 62, y - 6, from + 62, y + 6); stroke(g, C.ink, 1.5); text(g, 'risk', from + 68, y, { size: 12.5, align: 'left', color: C.ink3 }); }
       },
       hover: true,
     };
@@ -182,7 +182,7 @@ export default async function (host) {
           const on = pair?.includes(i); fill(g, on ? colour(chosen) : fade(C.ink, .07 + .5 * k / 11)); stroke(g, fade(fig.ground, .55), .6); for (let t = 0; t < months; t++) past[t] += blend[i * months + t];
         });
         box(g, X(T), c, r - X(T), e - c); fill(g, fade(fig.ground, .62));
-        text(g, small ? 'weights' : `weights of ${strategies[chosen]}`, r + 10, (c + e) / 2, { size, style: 'italic', align: 'left', color: C.ink3 });
+        text(g, small ? 'weights' : `weights of ${strategies[chosen]}`, r + 10, (c + e) / 2, { size, align: 'left', color: C.ink3 });
         const x = X(T); seg(g, x, a - 6, x, e); stroke(g, C.ink, 1); for (const s of [5, ...range(S).filter(k => k !== chosen), chosen]) { const v = at(D.wealth, s, T), y = a + 4 + gap * ranking.indexOf(s), v1 = T >= months - 1 ? stats[s][4] : 10 ** v; disc(g, x, Y(v), s === chosen ? 4.5 : 3.2); fill(g, s === 5 ? C.ink3 : colour(s)); stroke(g, fig.ground, 1.5); disc(g, r + 15, y, 3.2); fill(g, s === 5 ? C.ink3 : colour(s)); text(g, money(v1), r + 25, y, { size, align: 'left', color: s === chosen ? C.ink : C.ink2 }); if (!small) text(g, strategies[s], r + 68, y, { size, align: 'left', color: s === chosen ? C.ink : C.ink3 }); }
       },
       hover: true,
