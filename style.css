@@ -16,6 +16,7 @@
    ========================================================================== */
 :root {
   --bg: #ffffff;
+  --bar: rgba(255, 255, 255, 0.996);
   --ink: #1f1f1f;
   --ink-2: #4d4d4d;
   --ink-3: #6f6f6f;
@@ -49,6 +50,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121212;
+    --bar: rgba(18, 18, 18, 0.996);
     --ink: #ececec;
     --ink-2: #c4c4c4;
     --ink-3: #9a9a9a;
@@ -113,7 +115,9 @@ mtext { font-family: var(--text); font-size: 0.96em; }
 /* ==========================================================================
    Header
    ========================================================================== */
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--rule); }
+/* --bar is the background, not quite opaque: under an opaque bar, browsers that work without a graphics chip lose the part of
+   the portrait that lay below the first screen */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--bar); border-bottom: 1px solid var(--rule); }
 .nav-wrapper { display: flex; align-items: center; height: var(--nav-h); }
 
 .logo { display: flex; align-items: center; gap: 12px; margin-right: auto; color: var(--ink); text-decoration: none; font-family: var(--title); font-size: 1.6rem; line-height: 1; }
@@ -451,7 +455,7 @@ html:not(.js) .copy-btn { display: none; }
 
   .menu-btn { display: grid; order: 2; }
   .motion-btn { margin-right: 4px; order: 1; }
-  .nav-links { display: none; position: absolute; top: calc(var(--nav-h) + 1px); left: 0; right: 0; flex-direction: column; gap: 0; padding: 10px var(--gutter) 22px; background: var(--bg); border-bottom: 1px solid var(--rule); }
+  .nav-links { display: none; position: absolute; top: calc(var(--nav-h) + 1px); left: 0; right: 0; flex-direction: column; gap: 0; padding: 10px var(--gutter) 22px; background: var(--bar); border-bottom: 1px solid var(--rule); }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 8px 0; font-family: var(--title); font-size: 1.75rem; line-height: 1.2; }
 }
