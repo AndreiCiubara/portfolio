@@ -1,8 +1,12 @@
 // The opening figure: a portrait made of some fourteen thousand mathematical symbols, drawn in one call by WebGL 2.
 // The same symbols also build the Hopf fibration (Math), a Hilbert curve (CS) and a loss landscape (AI).
+// Small symbols come from a picture of distances; larger ones, as in the magnifying glass or on an enlarged page, are
+// drawn from their true outlines, so that every edge is as sharp as the screen allows.
+import closeup from './closeup.js';
 import { unzip } from './data.js';
-import { C, PI, TAU, clamp, cos, ease, exp, hypot, lerp, sin } from './draw.js';
-import { motion, mount } from './figure.js';
+import { C, PI, clamp, cos, ease, exp, hypot, lerp, sin, smooth } from './draw.js';
+import { motion, mount, scale } from './figure.js';
+import { outlines } from './outline.js';
 
 const W = 394, H = 311, NONE = 0, FACE = 1, SHAPES = { face: FACE, math: 2, cs: 3, ai: 4 };
 
@@ -41,7 +45,7 @@ function hilbert(bits = 3) {
 /* ---- shaders ---- */
 
 const vertex = `#version 300 es
-precision highp float; precision highp int;
+precision highp float; precision highp int; precision highp sampler2D; // without the last one, phones round the addresses in the tables
 layout(location = 0) in vec2 corner;
 layout(location = 1) in vec4 at;      // x, y and depth on the page, opacity
 layout(location = 2) in vec4 look;    // size, boldness, glyph, angle
@@ -49,12 +53,15 @@ layout(location = 3) in vec2 slope;   // which way the face is turned here
 uniform vec2 view, tilt, light;
 uniform vec4 frame;                   // centre of the portrait, pixels per page unit, radius of the shapes
 uniform vec2 middle;                  // centre of the shapes, from there
-uniform vec3 morph, lens;             // from, to, progress; x, y, radius
-uniform float time, dpr, lift, count, shown, wide;
+uniform vec4 part;                    // what the canvas shows of the page: x, y, width, height
+uniform vec4 lens;                    // the magnifying glass: x, y, radius, how many times larger
+uniform vec3 morph;                   // from, to, progress
+uniform float side, time, dpr, lift, count, shown, wide, sharp; // side: outside (1) or inside (-1) the glass, 0 without it
 uniform sampler2D glyphs, curve, paths;
-flat out vec3 ink;                    // opacity, boldness, sharpness
-flat out float reach;
-out vec2 uv;
+flat out vec4 ink, grid;              // opacity, boldness, pixels on the screen, how much of the true outline; the grid of the symbol
+flat out vec4 box;                    // centre of the symbol in the picture, half of its size there
+flat out float pixels;                // of the picture for the longer side of the symbol
+out vec2 q, spot;                     // place in the symbol, whose longer side is 1, and on the page
 const float PI = 3.14159265;
 struct Mark { vec2 p; float size, angle, opacity, bold; int glyph; };
 float hash(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
@@ -69,13 +76,14 @@ Mark portrait() {
   vec3 q = turn(vec3(at.xy - vec2(197., 150.), at.z + 10.), tilt.x, tilt.y); float k = 900. / (900. - q.z) * frame.z;
   return Mark(q.xy * k + vec2(0., 2. * frame.z), look.x * k, look.w, at.w * (1. + clamp(dot(slope, light), -.45, .5)), look.y, int(look.z));
 }
+int plain(float glyph) { return texelFetch(glyphs, ivec2(int(glyph), 1), 0).x > 100. ? 2 + int(mod(glyph, 97.)) : int(glyph); } // a symbol where a formula has no room
 vec3 fibre(float eta, float psi, float phi) { vec4 x = vec4(cos(eta) * vec2(cos(phi), sin(phi)), sin(eta) * vec2(cos(phi + psi), sin(phi + psi))); return x.xyz / (1. - x.w) / 2.62; }
 Mark hopf(float id) {
   float f = mod(id, 96.), shell = floor(f / 32.), n = floor(count / 96.), eta = .34 + .255 * shell, psi = 2. * PI * mod(f, 32.) / 32. + time * (.13 - .05 * shell), phi = 2. * PI * floor(id / 96.) / n + time * .16;
   float yaw = time * .1 + tilt.x * 3., pitch = 1.02 + .22 * sin(time * .13) + tilt.y * 3.;
   vec3 a = turn(fibre(eta, psi, phi).xzy, yaw, pitch), b = turn(fibre(eta, psi, phi + .02).xzy, yaw, pitch); float k = 3.4 / (3.4 - a.z), kb = 3.4 / (3.4 - b.z); vec2 p = a.xy * k, d = b.xy * kb - p;
   float main = mod(f, 8.) < 1. ? 1. : 0., live = floor(id / 96.) < n ? 1. : 0.;
-  return Mark(p * frame.w * 1.1, frame.w * (.0195 + .013 * main) * k, atan(d.y, d.x), live * (.1 + .62 * pow(far(a.z), 1.6) + .3 * main * far(a.z)), .05, int(look.z));
+  return Mark(p * frame.w * 1.1, frame.w * (.0195 + .013 * main) * k, atan(d.y, d.x), live * (.1 + .62 * pow(far(a.z), 1.6) + .3 * main * far(a.z)), .05, plain(look.z));
 }
 vec3 step3(float u) { u = clamp(u, 0., 510.999); int i = int(u); return mix(texelFetch(curve, ivec2(i, 0), 0).xyz, texelFetch(curve, ivec2(i + 1, 0), 0).xyz, fract(u)); }
 vec3 cell(float u) {                  // the cube stands on a corner, so that no direction is hidden
@@ -95,7 +103,7 @@ Mark surface(float id) {              // symbols on a spiral of equal areas, lai
   float h = ground(g), e = .02; vec2 up = vec2(ground(g + vec2(e, 0.)), ground(g + vec2(0., e))) - h; vec3 n = normalize(vec3(-up.x, e, -up.y)); if (!runs) way = vec2(-up.y, up.x); way *= e / max(length(way), 1e-6);
   vec3 q = place(g, h + glow * .015), b = place(g + way, ground(g + way) + glow * .015); float k = 3.4 / (3.4 - q.z), lit = clamp(dot(n, normalize(vec3(-.7, .62, .35))), 0., 1.), level = abs(fract(h * 9.) - .5) * 2., contour = smoothstep(.72, .97, level);
   vec2 d = b.xy * 3.4 / (3.4 - b.z) - q.xy * k; float turned = atan(d.y, d.x); if (abs(turned) > PI * .5) turned -= sign(turned) * PI;
-  return Mark((q.xy * k + vec2(0., .06)) * frame.w * mix(1.36, 1.13, wide), frame.w * (.0175 + .004 * contour + .0085 * glow) * k * mix(1.25, 1.1, wide), turned, fade * mix((.1 + .62 * pow(lit, 1.6) + .5 * contour) * (.4 + .6 * far(q.z)), 1., glow), .045 + .025 * glow, int(look.z));
+  return Mark((q.xy * k + vec2(0., .06)) * frame.w * mix(1.36, 1.13, wide), frame.w * (.0175 + .004 * contour + .0085 * glow) * k * mix(1.25, 1.1, wide), turned, fade * mix((.1 + .62 * pow(lit, 1.6) + .5 * contour) * (.4 + .6 * far(q.z)), 1., glow), .045 + .025 * glow, plain(look.z));
 }
 Mark shape(int k, float id) { if (k == 1) return portrait(); if (k == 0) return scatter(id); Mark m; if (k == 2) m = hopf(id); else if (k == 3) m = cube(id); else m = surface(id); m.p += middle; return m; }
 
@@ -107,25 +115,48 @@ void main() {
     Mark a = shape(from, id); float arc = sin(PI * e), w = arc * (from == 0 ? .5 : 1.) * (r - .3); vec2 p = mix(a.p, b.p, e) * (1. + .34 * arc * r * (from == 0 ? .3 : 1.)); p = mat2(cos(w), sin(w), -sin(w), cos(w)) * p;
     if (e < .5) { b.glyph = a.glyph; b.bold = a.bold; } b.p = p; b.size = mix(a.size, b.size, e); b.angle = mix(a.angle, b.angle, e) + arc * (r - .5) * 3.; b.opacity = mix(a.opacity, b.opacity, e) * (1. - .3 * arc);
   }
-  float face = to == 1 ? e : from == 1 ? 1. - e : 0.; vec2 p = b.p + frame.xy;
-  if (lens.z > 1. && face > 0.) { vec2 d = p - lens.xy; float l = length(d) + 1e-3, q = l / lens.z; p += d / l * lens.z * .2 * face * exp(-pow((q - .95) * 3.4, 2.)); b.opacity *= 1. - face * (1. - smoothstep(.8, 1.02, q)); }
+  float larger = side < 0. ? lens.w : 1.; vec2 p = b.p + frame.xy; b.size *= larger; p = side < 0. ? lens.xy + (p - lens.xy) * larger : p;
   p.y -= lift * lift * (60. + 420. * r); p.x += lift * lift * 160. * (hash(id + 5.) - .5); b.opacity *= shown * (1. - .85 * smoothstep(.25, 1., lift));
-  vec4 box = texelFetch(glyphs, ivec2(b.glyph, 0), 0); float pixels = texelFetch(glyphs, ivec2(b.glyph, 1), 0).x; vec2 half_ = box.zw * .5, c = corner * half_ / pixels * b.size; float s = sin(b.angle), o = cos(b.angle);
-  p += vec2(o * c.x - s * c.y, s * c.x + o * c.y); gl_Position = vec4(p / view * vec2(2., -2.) + vec2(-1., 1.), 0., b.opacity < .012 ? -1. : 1.);
-  uv = (box.xy + half_ + corner * half_); ink = vec3(min(b.opacity, 1.), b.bold, b.size * dpr); reach = 12. / pixels;
+  vec4 at_ = texelFetch(glyphs, ivec2(b.glyph, 0), 0); pixels = texelFetch(glyphs, ivec2(b.glyph, 1), 0).x; grid = texelFetch(glyphs, ivec2(b.glyph, 2), 0); box = vec4(at_.xy + at_.zw * .5, at_.zw * .5);
+  float tall = b.size * dpr; vec2 half_ = min(box.zw, box.zw - 6. + (b.bold + .75 / tall) * pixels) / pixels; q = corner * half_; float s = sin(b.angle), o = cos(b.angle), away = distance(p, lens.xy), span = length(half_) * b.size;
+  p += vec2(o * q.x - s * q.y, s * q.x + o * q.y) * b.size; spot = p; bool hidden = b.opacity < .012 || side > 0. && away + span < lens.z || side < 0. && away - span > lens.z;
+  gl_Position = vec4((p - part.xy) / part.zw * vec2(2., -2.) + vec2(-1., 1.), 0., hidden ? -1. : 1.); ink = vec4(min(b.opacity, 1.), b.bold, tall, sharp * smoothstep(.42, .58, tall / pixels));
 }`;
 const fragment = `#version 300 es
-precision highp float;
-uniform sampler2D sheet; uniform vec3 colour; flat in vec3 ink; flat in float reach; in vec2 uv; out vec4 result;
-void main() { float d = (texture(sheet, uv / vec2(textureSize(sheet, 0))).r - .5) * reach + ink.y, a = clamp(d * ink.z + .5, 0., 1.) * ink.x; result = vec4(colour * a, a); }`;
+precision highp float; precision highp int; precision highp usampler2D; precision highp sampler2D;
+uniform sampler2D sheet, points; uniform usampler2D runs, cells; uniform vec3 colour; uniform vec4 lens; uniform float side, dpr;
+flat in vec4 ink, grid, box; flat in float pixels; in vec2 q, spot; out vec4 result;
+uint at(usampler2D t, int i) { return texelFetch(t, ivec2(i & 2047, i >> 11), 0).r; }
+vec2 point(int i) { return texelFetch(points, ivec2(i & 2047, i >> 11), 0).rg; }
 
-// The photograph, seen through the lens
-const lensVertex = `#version 300 es
-precision highp float; layout(location = 0) in vec2 corner; uniform vec2 view; uniform vec3 lens; out vec2 p;
-void main() { p = lens.xy + corner * (lens.z + 3.); gl_Position = vec4(p / view * vec2(2., -2.) + vec2(-1., 1.), 0., 1.); }`;
-const lensFragment = `#version 300 es
-precision highp float; uniform sampler2D photo; uniform vec4 frame; uniform vec3 lens, colour; uniform vec2 shift; uniform float dpr, strength; in vec2 p; out vec4 result;
-void main() { vec2 q = (p - frame.xy) / frame.z - shift - vec2(0., 2.) + vec2(197., 150.); float d = length(p - lens.xy); vec4 c = texture(photo, q / vec2(394., 311.)); float a = c.a * (1. - smoothstep(lens.z * .8, lens.z, d)); float ring = clamp(1.1 - abs(d - lens.z) * dpr, 0., 1.) * .4; if (q.y > 311.) discard; result = vec4(c.rgb * a + colour * ring, a + ring) * strength; }`;
+// How deep inside the ink a place of the symbol lies. A cell of the grid names the lines that can be nearest to a place in
+// it and tells whether its centre is inside; every line between the place and the centre changes that.
+float outline(vec2 q) {
+  vec2 half_ = box.zw / pixels, c = clamp(floor((q + half_) * grid.w), vec2(0.), grid.yz - 1.), way = (c + .5) / grid.w - half_ - q; uint cell = at(cells, int(grid.x + c.y * grid.y + c.x));
+  float inside = (cell & 1u) == 1u ? 1. : -1., nearest = 9.; if (cell < 2u) return inside;
+  for (int j = int(cell >> 1) - 1, last = j + 256; j < last; j++) {
+    uint run = at(runs, j); int k = int(run >> 7), end = k + int(run >> 1 & 63u); vec2 a = point(k) - q; float s = way.x * a.y - way.y * a.x;
+    while (k < end) {
+      vec2 b = point(++k) - q, e = b - a, d = a + clamp(-dot(a, e) / max(dot(e, e), 1e-14), 0., 1.) * e, f = way - a; float t = way.x * b.y - way.y * b.x; nearest = min(nearest, dot(d, d));
+      if (s > 0. != t > 0. && a.x * e.y > a.y * e.x != e.x * f.y > e.y * f.x) inside = -inside;
+      a = b; s = t;
+    }
+    if ((run & 1u) == 1u) break;
+  }
+  return inside * sqrt(nearest);
+}
+void main() {
+  float d = ink.w < 1. ? (textureLod(sheet, (box.xy + q * pixels) / vec2(textureSize(sheet, 0)), 0.).r - .5) * 12. / pixels : 0.; if (ink.w > 0.) d = mix(d, outline(q), ink.w);
+  float a = clamp((d + ink.y) * ink.z + .5, 0., 1.) * ink.x; if (side != 0.) a *= clamp(side * (distance(spot, lens.xy) - lens.z) * dpr + .5, 0., 1.); result = vec4(colour * a, a);
+}`;
+
+// The rim of the magnifying glass
+const rimVertex = `#version 300 es
+precision highp float; layout(location = 0) in vec2 corner; uniform vec4 part, lens; out vec2 p;
+void main() { p = corner * (lens.z + 3.); gl_Position = vec4((lens.xy + p - part.xy) / part.zw * vec2(2., -2.) + vec2(-1., 1.), 0., 1.); }`;
+const rimFragment = `#version 300 es
+precision highp float; uniform vec4 lens; uniform vec3 colour; uniform float dpr, strength; in vec2 p; out vec4 result;
+void main() { float a = clamp(max(.5 * dpr, .5) + .5 - abs(length(p) - lens.z) * dpr, 0., 1.) * strength; result = vec4(colour * a, a); }`;
 
 /* ---- data ---- */
 
@@ -147,19 +178,28 @@ async function read(theme, info) {
 
 /* ---- the figure ---- */
 
+const RADIUS = 44, LARGER = 2.7, close = () => scale() > 1.05; // the magnifying glass; whether the reader has enlarged the page
+
 export default async function hero(figure, buttons, still) {
-  const section = figure.closest('.hero'), narrow = matchMedia('(max-width: 980px)');
+  const section = figure.closest('.hero'), narrow = matchMedia('(max-width: 980px)'), place = closeup();
   const info = await (await fetch('assets/portrait/symbols.json')).json(), name = () => (C.dark ? 'dark' : 'light');
   let theme = name(), [marks, sheet] = await Promise.all([read(theme, info), picture('assets/portrait/symbols.webp')]);
 
-  mount(section, fig => {
+  place.follow(mount(section, fig => {
     const gl = fig.g, make = (v, f) => { const p = gl.createProgram(); for (const [type, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const { name } = gl.getActiveUniform(p, i); u[name] = gl.getUniformLocation(p, name); } return { p, u }; };
-    const symbols = make(vertex, fragment), glass = make(lensVertex, lensFragment);
+    const symbols = make(vertex, fragment), rim = make(rimVertex, rimFragment), tell = ({ p, u }, values) => { gl.useProgram(p); for (const [k, v] of Object.entries(values)) Array.isArray(v) ? gl[`uniform${v.length}f`](u[k], ...v) : gl.uniform1f(u[k], v); };
+    gl.useProgram(symbols.p); ['sheet', 'glyphs', 'curve', 'paths', 'points', 'runs', 'cells'].forEach((k, i) => gl.uniform1i(symbols.u[k], i));
+
     const texture = (unit, set, filter = gl.NEAREST) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); set(); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); };
     const floats = (unit, w, h, data) => texture(unit, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, w, h, 0, gl.RGBA, gl.FLOAT, data));
-    const G = info.glyphs.length, table = new Float32Array(8 * G); info.glyphs.forEach(([x, y, w, h, p], i) => { table.set([x, y, w, h], 4 * i); table[4 * (G + i)] = p; });
-    texture(0, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, sheet), gl.LINEAR); floats(1, G, 2, table); floats(2, 512, 1, hilbert()); floats(3, 64, 12, descents(12));
-    let photo = false; picture('assets/portrait/photo.webp').then(i => { texture(4, () => { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); }, gl.LINEAR); photo = true; fig.redraw(); });
+    const list = (unit, data) => { const pairs = data instanceof Float32Array, n = pairs ? 2 : 1, w = 2048, h = Math.ceil(data.length / n / w), all = new data.constructor(w * h * n); all.set(data); texture(unit, () => (pairs ? gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG32F, w, h, 0, gl.RG, gl.FLOAT, all) : gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32UI, w, h, 0, gl.RED_INTEGER, gl.UNSIGNED_INT, all))); };
+    const G = info.glyphs.length, table = new Float32Array(12 * G); info.glyphs.forEach(([x, y, w, h, p], i) => { table.set([x, y, w, h], 4 * i); table[4 * (G + i)] = p; });
+    texture(0, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, sheet), gl.LINEAR); floats(1, G, 3, table); floats(2, 512, 1, hilbert()); floats(3, 64, 12, descents(12));
+
+    // The true outlines follow, prepared in the moments when the browser has nothing else to do
+    let sharp = 0; list(4, new Float32Array(2)); list(5, new Uint32Array(1)); list(6, new Uint32Array(1));
+    const moment = () => new Promise(done => { window.requestIdleCallback ? requestIdleCallback(done, { timeout: 200 }) : setTimeout(done, 12); });
+    outlines('assets/portrait/outlines.bin.gz', info, info.glyphs.map(g => (g[4] > 100 ? .014 : .115)), moment).then(o => { table.set(o.grids, 8 * G); floats(1, G, 3, table); list(4, o.points); list(5, o.runs); list(6, o.cells); sharp = 1; fig.redraw(); }).catch(e => console.warn(e));
 
     const quad = gl.createBuffer(), data = gl.createBuffer(), plain = gl.createVertexArray(), all = gl.createVertexArray();
     const corners = vao => { gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); };
@@ -173,7 +213,7 @@ export default async function hero(figure, buttons, still) {
     function go(shape, seconds) { if (shape === to) { hold = seconds; return; } from = progress < .5 ? from : to; to = shape; progress = motion.still ? 2 : 0; hold = seconds; glide = -1; idle = 5; buttons.forEach(b => b.setAttribute('aria-pressed', SHAPES[b.dataset.shape] === to)); fig.redraw(); }
     buttons.forEach(b => b.addEventListener('click', () => go(SHAPES[b.dataset.shape], 24)));
     const inside = (x, y) => x > frame[0] - 197 * frame[2] && x < frame[0] + 197 * frame[2] && y > frame[1] - 150 * frame[2];
-    section.addEventListener('pointermove', e => { const r = fig.canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; aim = [clamp((x - frame[0]) / fig.w * 1.6, -1, 1), clamp((y - frame[1]) / fig.h * 1.6, -1, 1)]; over = to === FACE && inside(x, y); if (over) { if (lens.r < 2) { lens.x = x; lens.y = y; } lens.tx = x; lens.ty = y; idle = 5; glide = -1; if (motion.still) { lens.x = x; lens.y = y; lens.r = 42 * frame[2]; } } else if (motion.still) lens.r = 0; fig.redraw(); });
+    section.addEventListener('pointermove', e => { const r = section.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; aim = [clamp((x - frame[0]) / fig.w * 1.6, -1, 1), clamp((y - frame[1]) / fig.h * 1.6, -1, 1)]; over = to === FACE && inside(x, y); if (over) { if (lens.r < 2) { lens.x = x; lens.y = y; } lens.tx = x; lens.ty = y; idle = 5; glide = -1; if (motion.still) { lens.x = x; lens.y = y; lens.r = close() ? 0 : RADIUS * frame[2]; } } else if (motion.still) lens.r = 0; if (!close()) fig.redraw(); });
     section.addEventListener('pointerleave', () => { aim = [0, 0]; over = false; if (motion.still) { lens.r = 0; fig.redraw(); } });
     section.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') over = false; }); section.addEventListener('pointercancel', () => { over = false; });
     fig.canvas.addEventListener('webglcontextlost', e => { fig.canvas.style.display = 'none'; still(e.type); });
@@ -181,26 +221,28 @@ export default async function hero(figure, buttons, still) {
 
     return {
       still: 4,
-      layout() { const a = figure.getBoundingClientRect(), b = fig.canvas.getBoundingClientRect(), box = figure.querySelector('.portrait-box')?.getBoundingClientRect() || a, s = box.width / W, x = box.left - b.left, y = box.top - b.top; frame = [x + 197 * s, y + 150 * s, s, box.height * .43]; middle = [0, 4 * s]; if (narrow.matches) return;
+      idle: () => close() && to === FACE && progress >= 1 && shown >= 1 && !lens.r && lift < .001, // whoever looks closely finds the portrait at rest
+      layout() { const a = figure.getBoundingClientRect(), b = section.getBoundingClientRect(), box = figure.querySelector('.portrait-box')?.getBoundingClientRect() || a, s = box.width / W, x = box.left - b.left, y = box.top - b.top; frame = [x + 197 * s, y + 150 * s, s, box.height * .43]; middle = [0, 4 * s]; if (narrow.matches) return;
         words.selectNodeContents(section.querySelector('.intro')); const left = Math.max(x, words.getBoundingClientRect().right - b.left + 14); // on a wide screen the shapes stand beside the text, not under it
         frame[3] = Math.min((fig.w - left) * .42, fig.h * .47); middle = [(left + fig.w) / 2 - frame[0], fig.h / 2 - frame[1]]; },
       theme() { if (theme === name()) return; const t = theme = name(); read(t, info).then(m => { if (theme === t) { marks = m; load(); told(); fig.redraw(); } }); },
       step(dt, t) {
-        shown = Math.min(1, shown + dt / .7); progress = Math.min(2, progress + dt / (from === NONE ? 2.5 : 2.1));
-        lift = clamp((64 - fig.canvas.getBoundingClientRect().top - frame[1] + 150 * frame[2]) / (380 * frame[2])); if (lift > .02) { glide = -1; idle = Math.max(idle, 2); } // the portrait dissolves as it leaves the page at the top
-        const k = 1 - exp(-dt * 4); tilt[0] += ((aim[0] || .32 * sin(t * .5)) - tilt[0]) * k; tilt[1] += ((aim[1] || .2 * sin(t * .37)) - tilt[1]) * k;
-        // now and then the lens crosses the face by itself, and the symbols build something else
-        if (to === FACE && progress >= 1 && !over) { idle -= dt; if (glide < 0 && idle < 0 && photo) glide = 0; if (glide >= 0) { glide += dt / 5.2; const u = ease(glide); lens.tx = frame[0] + lerp(-62, 66, u) * frame[2]; lens.ty = frame[1] + (-6 - 26 * sin(PI * u)) * frame[2]; if (lens.r < 1) { lens.x = lens.tx; lens.y = lens.ty; } if (glide > 1) { glide = -1; idle = 7; } } }
-        const want = to !== FACE || !photo || lift > .02 ? 0 : over ? 42 : glide >= 0 ? 46 * Math.min(1, 5 * glide, 5 * (1 - glide)) : 0; lens.r += (want * frame[2] - lens.r) * (1 - exp(-dt * 7)); if (lens.r < .6 && !want) lens.r = 0; const m = 1 - exp(-dt * 11); lens.x += (lens.tx - lens.x) * m; lens.y += (lens.ty - lens.y) * m;
-        if (!over && glide < 0) hold -= dt; if (hold < 0) { if (to === FACE) go(2 + turnOf++ % 3, 9); else go(FACE, 12); }
+        const near = close(), s = frame[2]; shown = Math.min(1, shown + dt / .7); progress = Math.min(2, progress + dt / (from === NONE ? 2.5 : 2.1));
+        // The portrait dissolves as it leaves the page at the top: not before a good quarter of what the window can show of it is gone
+        const left = (section.getBoundingClientRect().top + frame[1] + 161 * s - 64) / Math.min(311 * s, innerHeight - 64); lift += ((near ? 0 : clamp((.72 - left) * 1.15)) - lift) * (1 - exp(-dt * 20)); if (lift < .001) lift = 0; if (lift > .02) { glide = -1; idle = Math.max(idle, 2); }
+        if (!near) { const k = 1 - exp(-dt * 4); tilt[0] += ((aim[0] || .32 * sin(t * .5)) - tilt[0]) * k; tilt[1] += ((aim[1] || .2 * sin(t * .37)) - tilt[1]) * k; }
+        // Now and then the glass crosses the face by itself, and the symbols build something else
+        if (near) glide = -1; else if (to === FACE && progress >= 1 && !over) { idle -= dt; if (glide < 0 && idle < 0) glide = 0; if (glide >= 0) { glide += dt / 5.2; const u = ease(glide); lens.tx = frame[0] + lerp(-62, 66, u) * s; lens.ty = frame[1] + (-6 - 26 * sin(PI * u)) * s; if (lens.r < 1) { lens.x = lens.tx; lens.y = lens.ty; } if (glide > 1) { glide = -1; idle = 7; } } }
+        const want = to !== FACE || near || lift > .02 ? 0 : over ? RADIUS : glide >= 0 ? RADIUS * Math.min(1, 5 * glide, 5 * (1 - glide)) : 0; lens.r += (want * s - lens.r) * (1 - exp(-dt * (near ? 14 : 7))); if (lens.r < .6 && !want) lens.r = 0; const m = 1 - exp(-dt * 11); lens.x += (lens.tx - lens.x) * m; lens.y += (lens.ty - lens.y) * m;
+        if (!over && glide < 0 && !near) hold -= dt; if (hold < 0) { if (to === FACE) go(2 + turnOf++ % 3, 9); else go(FACE, 12); }
       },
       draw() {
-        const c = C.dark ? [.961, .961, .961] : [.098, .098, .098], a = [tilt[0] * .16, -tilt[1] * .1]; gl.viewport(0, 0, fig.canvas.width, fig.canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-        if (lens.r > 1 && photo) { const { p, u } = glass; gl.useProgram(p); gl.uniform2f(u.view, fig.w, fig.h); gl.uniform3f(u.lens, lens.x, lens.y, lens.r); gl.uniform4f(u.frame, ...frame); gl.uniform2f(u.shift, 22 * sin(a[0]), 22 * sin(a[1])); gl.uniform3f(u.colour, ...c); gl.uniform1f(u.dpr, fig.dpr); gl.uniform1f(u.strength, clamp(lens.r / (12 * frame[2]))); gl.uniform1i(u.photo, 4); gl.bindVertexArray(plain); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
-        const { p, u } = symbols, n = marks.length / 10; gl.useProgram(p); gl.uniform1i(u.sheet, 0); gl.uniform1i(u.glyphs, 1); gl.uniform1i(u.curve, 2); gl.uniform1i(u.paths, 3);
-        gl.uniform2f(u.view, fig.w, fig.h); gl.uniform4f(u.frame, ...frame); gl.uniform2f(u.middle, ...middle); gl.uniform2f(u.tilt, ...a); gl.uniform2f(u.light, tilt[0] * .55, tilt[1] * .55); gl.uniform3f(u.morph, from, to, Math.min(progress, 1)); gl.uniform3f(u.lens, lens.x, lens.y, photo ? lens.r : 0); gl.uniform1f(u.time, fig.t); gl.uniform1f(u.dpr, fig.dpr); gl.uniform1f(u.wide, narrow.matches ? 0 : 1); gl.uniform1f(u.lift, motion.still ? 0 : lift); gl.uniform1f(u.count, n); gl.uniform1f(u.shown, motion.still ? 1 : ease(shown)); gl.uniform3f(u.colour, ...c);
-        gl.bindVertexArray(all); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+        const colour = C.dark ? [.961, .961, .961] : [.098, .098, .098], n = marks.length / 10, { dpr, part } = fig, glass = [lens.x, lens.y, lens.r, 1 + (LARGER - 1) * smooth(lens.r / (RADIUS * frame[2]))];
+        gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        tell(symbols, { view: [fig.w, fig.h], part, frame, middle, tilt: [tilt[0] * .16, -tilt[1] * .1], light: [tilt[0] * .55, tilt[1] * .55], morph: [from, to, Math.min(progress, 1)], lens: glass, time: fig.t, dpr, wide: narrow.matches ? 0 : 1, lift: motion.still ? 0 : lift, count: n, shown: motion.still ? 1 : ease(shown), sharp, colour });
+        gl.bindVertexArray(all); for (const side of lens.r > 1 ? [1, -1] : [0]) { gl.uniform1f(symbols.u.side, side); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); } // first what is around the glass, then what it shows
+        if (lens.r > 1) { tell(rim, { part, lens: glass, colour, dpr, strength: .45 * clamp(lens.r / (12 * frame[2])) }); gl.bindVertexArray(plain); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
       },
     };
-  }, { gl: true, before: section.firstElementChild, most: 7e6 });
+  }, { gl: true, before: section.firstElementChild, place, most: 24e6 }));
 }

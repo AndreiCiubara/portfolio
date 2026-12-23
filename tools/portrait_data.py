@@ -7,12 +7,12 @@ The first argument is the folder of make_portrait.py (repository AndreiCiubara/A
 places the symbols; `photo.jpg` and `cutout.png` are its two inputs. This script writes
 
     symbols.webp            every symbol and formula once, as a signed distance field
-    symbols.json            where each of them is in that picture, and the sizes in use
+    outlines.bin.gz         the outlines of the same symbols, for all that is drawn larger than in that picture
+    symbols.json            where each of them is in both, and the sizes in use
     dark.bin.gz, light.bin.gz
                             one record per symbol of the portrait: place, size, glyph, angle, grey, depth
 
-The photograph under the lens is made by portrait_photo.py. The two stills in that folder, for readers
-without WebGL, are pictures of the finished figure.
+The two stills in that folder, for browsers without WebGL, are then written by portrait_still.py.
 """
 
 import gzip
@@ -24,6 +24,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import pathops  # skia-pathops
 
 sys.path.insert(0, sys.argv[1])
 import make_portrait as mp  # noqa: E402
@@ -31,6 +32,7 @@ import make_portrait as mp  # noqa: E402
 SPREAD = 6  # reach of the distance field, in pixels of the picture
 PIXELS = {"symbol": 42, "strand": 72, "formula": 330}  # length of the longer side in the picture
 DIGITS = ["0", "1"]
+UNIT = 60000  # steps on the longer side of a symbol, for its outline
 
 
 Plain = mp.Glyph
@@ -72,6 +74,37 @@ def field(glyph, pixels):
     outside = cv2.distanceTransform(1 - image, cv2.DIST_L2, 5) - 0.5 * (1 - image)
     distance = cv2.resize(inside - outside, None, fx=1 / detail, fy=1 / detail, interpolation=cv2.INTER_AREA)
     return np.clip(0.5 + distance / detail / (2 * SPREAD), 0, 1)
+
+
+def outline(glyph):
+    """The outline of a glyph, without overlaps: commands (0 move, 1 line, 2 quadratic curve) with their points."""
+    path, code_of = pathops.Path(), mp.Outline
+    pen, drawing = path.getPen(), False
+    for vertices, code in glyph.segments:
+        points = [tuple(1000 * v) for v in vertices]
+        if drawing and code in (code_of.MOVETO, code_of.CLOSEPOLY):
+            pen.closePath()
+        drawing = code != code_of.CLOSEPOLY
+        if code == code_of.MOVETO:
+            pen.moveTo(points[0])
+        elif code == code_of.LINETO:
+            pen.lineTo(points[0])
+        elif code == code_of.CURVE3:
+            pen.qCurveTo(*points)
+    if drawing:
+        pen.closePath()
+    path.simplify(fix_winding=True, keep_starting_points=False)
+    kinds = {pathops.PathVerb.MOVE: 0, pathops.PathVerb.LINE: 1, pathops.PathVerb.QUAD: 2}
+    return [(kinds[verb], np.array(points) / 1000) for verb, points in path if verb != pathops.PathVerb.CLOSE]
+
+
+def pack_outlines(outlines):
+    """All commands, then all points: x before y, each as its distance from the one before, low bytes first."""
+    commands = [command for one in outlines for command in one]
+    points = np.round(np.vstack([points for _, points in commands]) * UNIT).astype(int)
+    steps = (np.diff(points, axis=0, prepend=0).T.ravel() & 0xFFFF).astype("<u2")
+    parts = [np.array([kind for kind, _ in commands]), steps & 255, steps >> 8]
+    return gzip.compress(b"".join(part.astype(np.uint8).tobytes() for part in parts), 9, mtime=0)
 
 
 def pack(pictures, width=1024):
@@ -155,15 +188,17 @@ def main():
     keys = sorted({item[3] for items in drawn.values() for item in items} - set(DIGITS))
     formulas = set(mp.MINE + mp.CLASSICS)
     keys = DIGITS + sorted(keys, key=lambda k: (k in formulas, k))
-    integral, pictures, table = Glyph(r"\int"), [], []
+    integral, pictures, outlines, table = Glyph(r"\int"), [], [], []
     for key in keys:
         strand = key.startswith("strand")
         kind = "strand" if strand else "formula" if key in formulas else "symbol"
         glyph = integral.strand(float(key.split()[1])) if strand else Glyph(key)
         pictures.append(field(glyph, PIXELS[kind]))
+        outlines.append(outline(glyph))
         table.append(PIXELS[kind])
     sheet, corners = pack(pictures)
     cv2.imwrite(str(folder / "symbols.webp"), np.round(sheet * 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 78])
+    (folder / "outlines.bin.gz").write_bytes(pack_outlines(outlines))
     styles = sorted({(round(item[2], 3), item[5]) for items in drawn.values() for item in items})
     info = {
         "sheet": [sheet.shape[1], sheet.shape[0]],
@@ -178,6 +213,7 @@ def main():
     z = depth(photo, mesh)
     low, high = float(z.min()), float(z.max())
     info["depth"] = [round(low, 2), round(high, 2)]
+    info["outlines"] = {"unit": UNIT, "commands": [len(one) for one in outlines]}
     for theme, items in drawn.items():
         items.sort(key=lambda item: (item[0], item[1]))
         y, x = np.array([item[:2] for item in items]).T

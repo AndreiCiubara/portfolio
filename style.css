@@ -168,7 +168,7 @@ html:not(.js) .motion-btn { display: none; }
   .shapes button[aria-pressed="true"] span { opacity: 1; }
 }
 
-.hero > canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.hero > canvas { position: absolute; left: 0; top: 0; z-index: 1; transform-origin: 0 0; pointer-events: none; } /* its size and place follow what the reader sees: js/closeup.js */
 .portrait-box { position: absolute; bottom: 0; right: max(-420px, min(-30px, 610px - 50vw)); width: min(61vw, 96vw - 412px, (var(--hero-h) - 40px) * 1.267); aspect-ratio: 394 / 311; }
 .portrait-box img { display: block; width: 100%; height: auto; }
 
