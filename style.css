@@ -139,31 +139,37 @@ html:not(.js) .motion-btn { display: none; }
 /* ==========================================================================
    Opening
    ========================================================================== */
-.hero { position: relative; --hero-h: clamp(600px, 100svh - var(--nav-h) - 1px, 1000px); border-bottom: 1px solid var(--rule); overflow: clip; }
+.hero { position: relative; --hero-h: clamp(560px, 100svh - var(--nav-h) - 1px, 1000px); border-bottom: 1px solid var(--rule); overflow: clip; }
 .hero-grid { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: var(--hero-h); }
 
-.hero-text { position: relative; z-index: 2; align-self: center; max-width: min(36rem, 43vw); padding: 36px 0 28px; }
-.hero h1 { font-size: clamp(4rem, min(10.4vw, 18.4svh), 10.5rem); line-height: 0.86; letter-spacing: -0.022em; margin-left: -0.035em; }
+/* Everything here follows the height of the window too, so that the labels below stay in view */
+.hero-text { position: relative; z-index: 2; align-self: center; max-width: min(36rem, 43vw); padding: clamp(16px, 4svh, 36px) 0 clamp(14px, 3svh, 28px); }
+.hero h1 { font-size: clamp(4rem, min(10.4vw, 16.6svh), 10.5rem); line-height: 0.86; letter-spacing: -0.022em; margin-left: -0.035em; }
 .hero h1 span { display: block; }
 
-.intro { margin-top: 1.5em; font-size: clamp(1.25rem, 1.72vw, 1.55rem); line-height: 1.38; color: var(--ink); text-wrap: pretty; }
+.intro { margin-top: clamp(14px, 3.4svh, 1.5em); font-size: clamp(1.2rem, min(1.72vw, 3.05svh), 1.55rem); line-height: 1.38; color: var(--ink); text-wrap: pretty; }
 .name { white-space: nowrap; }
 .name .icon { width: 0.94em; height: 0.94em; margin-right: 0.28em; vertical-align: -0.12em; }
 
-.hero-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 26px; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: clamp(12px, 2.8svh, 26px); }
 .hero-links a { display: inline-flex; align-items: center; gap: 9px; }
 
 /* What the symbols of the drawing build: the portrait or one of three objects */
-.shapes { position: relative; z-index: 2; display: flex; gap: 12px 34px; padding-bottom: 26px; }
+.shapes { position: relative; z-index: 2; display: flex; gap: 12px clamp(18px, 2.4vw, 34px); padding-bottom: clamp(14px, 2.8svh, 26px); }
 .shapes button { display: grid; justify-items: start; text-align: left; padding: 10px 0 0; border-top: 2px solid transparent; line-height: 1.25; color: var(--ink-3); transition: color 0.2s; }
 .shapes b { font-size: 1.25rem; line-height: 1.2; color: inherit; }
 .shapes span { font-size: 1rem; }
 .shapes button:hover, .shapes button[aria-pressed="true"] { color: var(--ink); }
 .shapes button[aria-pressed="true"] { border-color: var(--ink); }
 .shapes[hidden], html:not(.js) .shapes { display: none; }
+@media (min-width: 981px) { /* beside the drawing only the chosen label has its caption: a fourth one would run into the jacket */
+  .shapes button { position: relative; padding-bottom: 1.25rem; }
+  .shapes span { position: absolute; left: 0; bottom: 0; white-space: nowrap; opacity: 0; transition: opacity 0.2s; }
+  .shapes button[aria-pressed="true"] span { opacity: 1; }
+}
 
 .hero > canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
-.portrait-box { position: absolute; bottom: 0; right: max(-240px, min(-30px, 610px - 50vw)); width: min(61vw, (var(--hero-h) - 40px) * 1.267); aspect-ratio: 394 / 311; }
+.portrait-box { position: absolute; bottom: 0; right: max(-420px, min(-30px, 610px - 50vw)); width: min(61vw, 96vw - 412px, (var(--hero-h) - 40px) * 1.267); aspect-ratio: 394 / 311; }
 .portrait-box img { display: block; width: 100%; height: auto; }
 
 /* ==========================================================================
@@ -413,7 +419,6 @@ html:not(.js) .copy-btn { display: none; }
   .course:nth-child(n + 4) { grid-column: span 3; --ratio: 1.6; }
   .interests { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .nav-links { gap: 20px; }
-  .shapes { gap: 12px 24px; }
 }
 
 @media (max-width: 1150px) {
@@ -432,8 +437,10 @@ html:not(.js) .copy-btn { display: none; }
   .hero-grid { min-height: 0; grid-template-rows: none; }
   .hero-text { max-width: 40rem; padding: 56px 0 28px; }
   .hero h1 { font-size: clamp(4.4rem, 17vw, 9rem); }
+  .intro { margin-top: 1.5em; font-size: 1.25rem; }
+  .hero-links { margin-top: 26px; }
   .portrait-box { position: static; width: min(100%, 680px); margin: 0 auto; }
-  .shapes { order: 1; padding: 8px 0 12px; }
+  .shapes { order: 1; gap: 12px 24px; padding: 8px 0 12px; }
   .hero-figure { order: 2; }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; }

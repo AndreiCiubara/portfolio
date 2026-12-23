@@ -50,7 +50,7 @@ uniform vec2 view, tilt, light;
 uniform vec4 frame;                   // centre of the portrait, pixels per page unit, radius of the shapes
 uniform vec2 middle;                  // centre of the shapes, from there
 uniform vec3 morph, lens;             // from, to, progress; x, y, radius
-uniform float time, dpr, lift, count, shown;
+uniform float time, dpr, lift, count, shown, wide;
 uniform sampler2D glyphs, curve, paths;
 flat out vec3 ink;                    // opacity, boldness, sharpness
 flat out float reach;
@@ -94,8 +94,8 @@ Mark surface(float id) {              // symbols on a spiral of equal areas, lai
   if (runs) { float j = id - 6000., line = mod(j, 12.), s = fract(floor(j / 12.) / 40. + time * .045 + hash(line)); s *= 63.; int i = int(s); vec2 q = texelFetch(paths, ivec2(i, int(line)), 0).xy, w = texelFetch(paths, ivec2(min(i + 1, 63), int(line)), 0).xy; g = mix(q, w, fract(s)); way = w - q; fade = smoothstep(0., 5., s) * smoothstep(63., 46., s); glow = 1.; }
   float h = ground(g), e = .02; vec2 up = vec2(ground(g + vec2(e, 0.)), ground(g + vec2(0., e))) - h; vec3 n = normalize(vec3(-up.x, e, -up.y)); if (!runs) way = vec2(-up.y, up.x); way *= e / max(length(way), 1e-6);
   vec3 q = place(g, h + glow * .015), b = place(g + way, ground(g + way) + glow * .015); float k = 3.4 / (3.4 - q.z), lit = clamp(dot(n, normalize(vec3(-.7, .62, .35))), 0., 1.), level = abs(fract(h * 9.) - .5) * 2., contour = smoothstep(.72, .97, level);
-  vec2 d = b.xy * 3.4 / (3.4 - b.z) - q.xy * k; bool wide = frame.w > 160. * frame.z; float turned = atan(d.y, d.x); if (abs(turned) > PI * .5) turned -= sign(turned) * PI;
-  return Mark((q.xy * k + vec2(0., .06)) * frame.w * (wide ? 1.05 : 1.36), frame.w * (.0175 + .004 * contour + .0085 * glow) * k * (wide ? 1. : 1.25), turned, fade * mix((.1 + .62 * pow(lit, 1.6) + .5 * contour) * (.4 + .6 * far(q.z)), 1., glow), .045 + .025 * glow, int(look.z));
+  vec2 d = b.xy * 3.4 / (3.4 - b.z) - q.xy * k; float turned = atan(d.y, d.x); if (abs(turned) > PI * .5) turned -= sign(turned) * PI;
+  return Mark((q.xy * k + vec2(0., .06)) * frame.w * mix(1.36, 1.13, wide), frame.w * (.0175 + .004 * contour + .0085 * glow) * k * mix(1.25, 1.1, wide), turned, fade * mix((.1 + .62 * pow(lit, 1.6) + .5 * contour) * (.4 + .6 * far(q.z)), 1., glow), .045 + .025 * glow, int(look.z));
 }
 Mark shape(int k, float id) { if (k == 1) return portrait(); if (k == 0) return scatter(id); Mark m; if (k == 2) m = hopf(id); else if (k == 3) m = cube(id); else m = surface(id); m.p += middle; return m; }
 
@@ -177,10 +177,13 @@ export default async function hero(figure, buttons, still) {
     section.addEventListener('pointerleave', () => { aim = [0, 0]; over = false; if (motion.still) { lens.r = 0; fig.redraw(); } });
     section.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') over = false; }); section.addEventListener('pointercancel', () => { over = false; });
     fig.canvas.addEventListener('webglcontextlost', e => { fig.canvas.style.display = 'none'; still(e.type); });
+    const words = document.createRange(); document.fonts.ready.then(() => { if (fig.w) { fig.api.layout(); fig.redraw(); } });
 
     return {
       still: 4,
-      layout() { const a = figure.getBoundingClientRect(), b = fig.canvas.getBoundingClientRect(), box = figure.querySelector('.portrait-box')?.getBoundingClientRect() || a, s = box.width / W, wide = !narrow.matches, x = box.left - b.left, y = box.top - b.top; frame = [x + 197 * s, y + 150 * s, s, wide ? Math.min((fig.w - x) * .49, fig.h * .47) : box.height * .43]; middle = wide ? [(x + fig.w) / 2 - frame[0], fig.h / 2 - frame[1]] : [0, 4 * s]; },
+      layout() { const a = figure.getBoundingClientRect(), b = fig.canvas.getBoundingClientRect(), box = figure.querySelector('.portrait-box')?.getBoundingClientRect() || a, s = box.width / W, x = box.left - b.left, y = box.top - b.top; frame = [x + 197 * s, y + 150 * s, s, box.height * .43]; middle = [0, 4 * s]; if (narrow.matches) return;
+        words.selectNodeContents(section.querySelector('.intro')); const left = Math.max(x, words.getBoundingClientRect().right - b.left + 14); // on a wide screen the shapes stand beside the text, not under it
+        frame[3] = Math.min((fig.w - left) * .42, fig.h * .47); middle = [(left + fig.w) / 2 - frame[0], fig.h / 2 - frame[1]]; },
       theme() { if (theme === name()) return; const t = theme = name(); read(t, info).then(m => { if (theme === t) { marks = m; load(); told(); fig.redraw(); } }); },
       step(dt, t) {
         shown = Math.min(1, shown + dt / .7); progress = Math.min(2, progress + dt / (from === NONE ? 2.5 : 2.1));
@@ -195,7 +198,7 @@ export default async function hero(figure, buttons, still) {
         const c = C.dark ? [.961, .961, .961] : [.098, .098, .098], a = [tilt[0] * .16, -tilt[1] * .1]; gl.viewport(0, 0, fig.canvas.width, fig.canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         if (lens.r > 1 && photo) { const { p, u } = glass; gl.useProgram(p); gl.uniform2f(u.view, fig.w, fig.h); gl.uniform3f(u.lens, lens.x, lens.y, lens.r); gl.uniform4f(u.frame, ...frame); gl.uniform2f(u.shift, 22 * sin(a[0]), 22 * sin(a[1])); gl.uniform3f(u.colour, ...c); gl.uniform1f(u.dpr, fig.dpr); gl.uniform1f(u.strength, clamp(lens.r / (12 * frame[2]))); gl.uniform1i(u.photo, 4); gl.bindVertexArray(plain); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
         const { p, u } = symbols, n = marks.length / 10; gl.useProgram(p); gl.uniform1i(u.sheet, 0); gl.uniform1i(u.glyphs, 1); gl.uniform1i(u.curve, 2); gl.uniform1i(u.paths, 3);
-        gl.uniform2f(u.view, fig.w, fig.h); gl.uniform4f(u.frame, ...frame); gl.uniform2f(u.middle, ...middle); gl.uniform2f(u.tilt, ...a); gl.uniform2f(u.light, tilt[0] * .55, tilt[1] * .55); gl.uniform3f(u.morph, from, to, Math.min(progress, 1)); gl.uniform3f(u.lens, lens.x, lens.y, photo ? lens.r : 0); gl.uniform1f(u.time, fig.t); gl.uniform1f(u.dpr, fig.dpr); gl.uniform1f(u.lift, motion.still ? 0 : lift); gl.uniform1f(u.count, n); gl.uniform1f(u.shown, motion.still ? 1 : ease(shown)); gl.uniform3f(u.colour, ...c);
+        gl.uniform2f(u.view, fig.w, fig.h); gl.uniform4f(u.frame, ...frame); gl.uniform2f(u.middle, ...middle); gl.uniform2f(u.tilt, ...a); gl.uniform2f(u.light, tilt[0] * .55, tilt[1] * .55); gl.uniform3f(u.morph, from, to, Math.min(progress, 1)); gl.uniform3f(u.lens, lens.x, lens.y, photo ? lens.r : 0); gl.uniform1f(u.time, fig.t); gl.uniform1f(u.dpr, fig.dpr); gl.uniform1f(u.wide, narrow.matches ? 0 : 1); gl.uniform1f(u.lift, motion.still ? 0 : lift); gl.uniform1f(u.count, n); gl.uniform1f(u.shown, motion.still ? 1 : ease(shown)); gl.uniform3f(u.colour, ...c);
         gl.bindVertexArray(all); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
       },
     };
