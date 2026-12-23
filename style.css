@@ -235,16 +235,14 @@ html:not(.js) :is(.about-grid, .contact-grid) { grid-template-columns: minmax(0,
 .flip :is(.logo-of, .no-logo) { grid-area: 2 / 2; }
 .flip .entry-text { grid-area: 2 / 3; }
 
-/* Logos stand in the ink of the page and show their own colours when the row is in use */
-.logo-of { display: block; width: calc(var(--w) * var(--scale, 1px)); height: calc(var(--h) * var(--scale, 1px)); margin-top: 5px; color: var(--ink); fill: currentColor; transition: color 0.35s, filter 0.35s; }
-img.logo-of { filter: grayscale(1) contrast(0.92); }
-.unimi { background: currentColor; -webkit-mask: url("assets/logos/unimi.webp") center / contain no-repeat; mask: url("assets/logos/unimi.webp") center / contain no-repeat; }
-.entry:hover img.logo-of { filter: none; }
-.entry:hover .bocconi { color: #044689; --letter: #ffffff; }
-.entry:hover .spods { color: #0066ff; }
-.entry:hover .bsml { color: #6600cc; }
-.entry:hover .unimi { color: #00356c; }
-@media (prefers-color-scheme: dark) { .entry:hover .bsml { color: #9a4dff; } .entry:hover .unimi { color: #7fa6d9; } }
+/* Logos, always in the colours of their owners */
+.logo-of { display: block; box-sizing: border-box; width: calc(var(--w) * var(--scale, 1px)); height: calc(var(--h) * var(--scale, 1px)); margin-top: 5px; fill: currentColor; }
+.logo-of > img { display: block; width: 100%; height: 100%; }
+.bocconi { color: #044689; --letter: #ffffff; }
+.spods { color: #0066ff; }
+.tef { color: #030304; }
+.bainsa { padding: calc(var(--w) * var(--scale, 1px) * 0.17); color: #f3f2f2; background: #0a0a0a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media (prefers-color-scheme: dark) { .tef { color: #ffffff; } }
 
 .courses { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px; margin: 72px 0 96px; }
 .course { display: flex; flex-direction: column; --ratio: 1; }
