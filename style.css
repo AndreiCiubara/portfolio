@@ -198,6 +198,7 @@ main > section:not(.hero):last-of-type { padding-bottom: 104px; }
    ========================================================================== */
 .fig { min-width: 0; }
 .fig canvas { width: 100%; aspect-ratio: var(--ratio, 4 / 3); }
+.js .fig:not(:has(canvas, img))::before { content: ""; display: block; width: 100%; aspect-ratio: var(--ratio, 4 / 3); } /* keeps the place of the figure until it is drawn, so that nothing moves */
 .fig canvas[tabindex] { cursor: grab; touch-action: pan-y; }
 .fig canvas.dragging { cursor: grabbing; }
 .fig figcaption { margin-top: 12px; font-size: 1.0625rem; line-height: 1.4; color: var(--ink-3); text-wrap: pretty; }
@@ -268,12 +269,14 @@ img.logo-of { filter: grayscale(1) contrast(0.92); }
 .plate-figure canvas { width: 100%; touch-action: pan-y; aspect-ratio: var(--ratio, 1.8); }
 /* The room a figure will take, so that the page does not jump when it arrives */
 .js .plate-figure:not(:has(canvas, img)) { height: calc(min(100vw - var(--sides, 82px), 1278px) * var(--k) + var(--c) * 1px); }
-[data-project="porism"] { --k: 0.424; --c: 318; }
-[data-project="portfolio"] { --k: 0.388; --c: 414; }
-[data-project="vol"] { --k: 0.4256; --c: 414; }
-[data-project="mach"] { --k: 0.425; --c: 394; }
-[data-project="brain"] { --k: 0.425; --c: 395; }
-[data-project="astraia"] { --k: 0.425; --c: 395; }
+[data-project="porism"] { --k: 0.425; --c: 316; }
+[data-project="portfolio"] { --k: 0.39; --c: 411; }
+[data-project="vol"] { --k: 0.42; --c: 420; }
+[data-project="mach"] { --k: 0.42; --c: 399; }
+[data-project="brain"] { --k: 0.42; --c: 400; }
+[data-project="astraia"] { --k: 0.42; --c: 400; }
+@media (max-width: 1312px) { [data-project="brain"] { --c: 420; } } /* from here down a line of its text wraps */
+@media (max-width: 1272px) { [data-project="astraia"] { --c: 423; } }
 
 /* Controls inside a figure: words, set like the labels around them */
 .controls { position: absolute; display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: 1rem; line-height: 1.3; color: var(--ink-3); }
@@ -355,6 +358,7 @@ html:not(.js) .lang-tabs button { color: var(--ink-2); cursor: default; border-c
 
 .fig-gcd { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 40px; align-items: center; padding: 24px 0 0; --ratio: 2.05; }
 .fig-gcd figcaption { grid-column: 2; }
+.fig-gcd::before { grid-area: 1 / 2; }
 .code { font-family: var(--mono); font-size: 1.0625rem; line-height: 1.55; color: var(--ink); white-space: pre; overflow-x: auto; min-height: 15.2em; display: flex; align-items: center; tab-size: 4; }
 .code code { font: inherit; }
 .code .k { font-weight: 700; }
@@ -422,12 +426,12 @@ html:not(.js) .copy-btn { display: none; }
 }
 
 @media (max-width: 1150px) {
-  [data-project="porism"] { --k: 0.424; --c: 388; }
-  [data-project="portfolio"] { --k: 0.2; --c: 658; }
-  [data-project="vol"] { --k: 0.485; --c: 517; }
-  [data-project="mach"] { --k: 0.28; --c: 581; }
-  [data-project="brain"] { --k: 0.195; --c: 647; }
-  [data-project="astraia"] { --k: 0.28; --c: 563; }
+  [data-project="porism"] { --k: 0.425; --c: 386; }
+  [data-project="portfolio"] { --k: 0.255; --c: 600; }
+  [data-project="vol"] { --k: 0.48; --c: 520; }
+  [data-project="mach"] { --k: 0.285; --c: 577; }
+  [data-project="brain"] { --k: 0.25; --c: 604; }
+  [data-project="astraia"] { --k: 0.275; --c: 567; }
   :is([data-project="portfolio"], [data-project="vol"]) .stage { --ratio: 1.18; }
   .strip > div { grid-template-columns: repeat(15, minmax(0, 1fr)); }
   .ledger.seven { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -456,12 +460,12 @@ html:not(.js) .copy-btn { display: none; }
 
 @media (max-width: 860px) {
   .plate-figure { --sides: 50px; }
-  [data-project="porism"] { --k: 0.845; --c: 681; }
-  [data-project="portfolio"] { --k: 0.85; --c: 997; }
-  [data-project="vol"] { --k: 0.847; --c: 1093; }
-  [data-project="mach"] { --k: 0.8; --c: 806; }
-  [data-project="brain"] { --k: 0.8; --c: 958; }
-  [data-project="astraia"] { --k: 0.8; --c: 958; }
+  [data-project="porism"] { --k: 0.845; --c: 680; }
+  [data-project="portfolio"] { --k: 0.85; --c: 995; }
+  [data-project="vol"] { --k: 0.85; --c: 1089; }
+  [data-project="mach"] { --k: 0.8; --c: 804; }
+  [data-project="brain"] { --k: 0.7; --c: 1029; }
+  [data-project="astraia"] { --k: 0.725; --c: 1013; }
   .entry, .flip { grid-template-columns: 96px minmax(0, 1fr); gap: 18px 24px; }
   .logo-of { --scale: 0.74px; }
   .flip :is(.logo-of, .no-logo) { grid-area: 2 / 1; }
@@ -479,16 +483,17 @@ html:not(.js) .copy-btn { display: none; }
   .paper > div { padding-top: 16px; }
   .fig-gcd { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .fig-gcd figcaption { grid-column: 1; }
+  .fig-gcd::before { grid-area: 2 / 1; }
   .code { min-height: 12em; }
 }
 
 @media (max-width: 620px) {
-  [data-project="porism"] { --k: 1.16; --c: 668; }
-  [data-project="portfolio"] { --k: 0.85; --c: 934; }
-  [data-project="vol"] { --k: 0.85; --c: 1192; }
-  [data-project="mach"] { --k: 0.62; --c: 1165; }
-  [data-project="brain"] { --k: 0.66; --c: 1119; }
-  [data-project="astraia"] { --k: 0.8; --c: 1112; }
+  [data-project="porism"] { --k: 1.055; --c: 724; }
+  [data-project="portfolio"] { --k: 0.845; --c: 934; }
+  [data-project="vol"] { --k: 0.85; --c: 1190; }
+  [data-project="mach"] { --k: 0.855; --c: 1053; }
+  [data-project="brain"] { --k: 1; --c: 950; }
+  [data-project="astraia"] { --k: 1; --c: 996; }
   body { font-size: 1.125rem; }
   main > section:not(.hero) { padding-top: 76px; }
   main > section:not(.hero):last-of-type { padding-bottom: 72px; }
@@ -544,8 +549,22 @@ html:not(.js) .copy-btn { display: none; }
 }
 
 @media (max-width: 470px) {
-  [data-project="porism"] { --c: 691; }
+  [data-project="porism"] { --k: 1.3; --c: 638; }
+  [data-project="portfolio"] { --k: 0.85; --c: 932; }
+  [data-project="vol"] { --k: 0.845; --c: 1192; }
+  [data-project="mach"] { --k: 0.27; --c: 1251; }
+  [data-project="brain"] { --k: 0.4; --c: 1188; }
+  [data-project="astraia"] { --k: 0.44; --c: 1231; }
   .strip p { min-height: 3em; }
+}
+
+@media (max-width: 400px) {
+  [data-project="porism"] { --k: 1.23; --c: 662; }
+  [data-project="portfolio"] { --k: 0.29; --c: 1118; }
+  [data-project="vol"] { --k: -0.595; --c: 1670; }
+  [data-project="mach"] { --k: -0.56; --c: 1576; }
+  [data-project="brain"] { --k: -0.045; --c: 1365; }
+  [data-project="astraia"] { --k: 0.52; --c: 1200; }
 }
 
 @media (max-width: 370px) { .copy-btn { display: none; } }
