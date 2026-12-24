@@ -1,4 +1,4 @@
-// Economics: supply, demand and the cobweb. Demand jumps; sellers answer yesterday's price; the price spirals in.
+// Microeconomics: supply, demand and the cobweb. Demand jumps; sellers answer yesterday's price; the price spirals in.
 import { C, along, arrow, clamp, disc, ease, fade, fill, lerp, line, partial, seg, stroke, tex } from '../draw.js';
 
 export default fig => {

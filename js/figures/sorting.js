@@ -1,4 +1,4 @@
-// Computer Programming: merge sort as a weave. Each line is a number, each column one round of merges.
+// Computer Science: merge sort as a weave. Each line is a number, each column one round of merges.
 import { C, clamp, easeOut, fade, lerp, log, mix, range, rng, stroke, text } from '../draw.js';
 
 export default fig => {

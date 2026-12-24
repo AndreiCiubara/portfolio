@@ -1,5 +1,5 @@
 // Statistics: Galton's board. Every ball takes ten random turns; together they draw the bell curve.
-import { C, TAU, clamp, cos, disc, exp, fade, fill, floor, lerp, line, max, mix, sqrt, stroke, tex } from '../draw.js';
+import { C, TAU, clamp, cos, disc, exp, fade, fill, floor, lerp, line, max, min, mix, sqrt, stroke, tex } from '../draw.js';
 
 export default fig => {
   const rows = 11, count = new Float64Array(rows + 1), balls = []; let total = 0, shown = 0, wait = 0, gap, top, floorY, x0, dy;
@@ -8,7 +8,7 @@ export default fig => {
   const settle = b => { count[b.path[rows]]++; total++; };
   return {
     still: 9,
-    layout(w, h) { gap = w / (rows + 1.6); x0 = w / 2; top = 12; dy = gap * .66; floorY = h - 3; },
+    layout(w, h) { gap = w / (rows + 1.6); x0 = w / 2; top = 12; dy = min(gap * .66, h * .053); floorY = h - 3; },
     step(dt) {
       wait -= dt; while (wait < 0) { drop(); wait += total < 12 ? .3 : .085; }
       for (const b of balls) b.t += dt * pace * (1.6 + b.j) * .62;
